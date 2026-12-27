@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>翻页时钟 · 汐上云端 — 让时间，翻一页。</title>
+  <meta name="description" content="翻页时钟屏保是给 Windows 做的屏保程序：四套底色、六套艺术主题、六种数字风格、五张壁纸。真正的 Windows 屏保，绿色免安装。">
+  <meta name="theme-color" content="#070a14">
+  <link rel="icon" type="image/png" href="assets/brand.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="翻页时钟 — 让时间，翻一页。">
+  <meta property="og:description" content="给 Windows 做的翻页时钟屏保。四套底色、六套艺术主题、六种数字风格，绿色免安装。">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="flipclock.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="paging.css">
+</head>
+<body class="is-product is-flipclock">
+
+  <!-- SVG icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M5 13l6 6 6-6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V8a4 4 0 018 0v2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M8 3v4M16 3v4M4 11h16"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.5"/><path d="M5 16V6a2 2 0 012-2h9"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="汐上云端 首页">
+        <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+        <span class="brand__text">
+          <strong>汐上云端</strong>
+          <small>XISHANG CLOUD</small>
+        </span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">首页</a></li>
+          <li class="has-dd is-current">
+            <button class="nav-link is-active" id="navProductsBtn" type="button" aria-expanded="false" aria-controls="navProductsPanel" aria-haspopup="true">
+              产品信息
+              <svg class="icon nav-link__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="nav-dd" id="navProductsPanel">
+              <a class="nav-dd__product" href="flipclock.html" aria-current="page">
+                <img class="nav-dd__icon" src="assets/flipclock-icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">翻页时钟 <span class="nav-dd__tag">最新</span></span>
+                  <span class="nav-dd__meta">v2.0.0 · Windows 翻页时钟屏保</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <a class="nav-dd__product nav-dd__product--alt" href="fudao.html">
+                <img class="nav-dd__icon" src="assets/icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">汐云桌面</span>
+                  <span class="nav-dd__meta">v0.19.61 · Windows 侧拉工作台</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <div class="nav-dd__rule"></div>
+              <div class="nav-dd__quick">
+                <a href="#product">产品概览</a>
+                <a href="#gallery">外观一览</a>
+                <a href="#download">下载</a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link" href="index.html#recommend">软件推荐</a></li>
+          <li><a class="nav-link" href="index.html#about">关于我们</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="version-pill">v2.0.0 · 最新</span>
+        <a class="btn btn--nav magnetic" href="#download">下载</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Mobile menu ============ -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="移动端导航">
+      <a href="index.html"><span>01</span>首页</a>
+      <a href="flipclock.html" class="is-current"><span>02</span>翻页时钟<em>最新</em></a>
+      <a href="fudao.html"><span>03</span>汐云桌面</a>
+      <a href="index.html#recommend"><span>04</span>软件推荐</a>
+      <a href="index.html#about"><span>05</span>关于我们</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <span class="version-pill">翻页时钟 v2.0.0 · 最新</span>
+      <a class="btn btn--primary" href="#download">下载翻页时钟 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--glass" href="fudao.html">看看汐云桌面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main" class="deck" tabindex="-1">
+    <div class="deck__track" id="deckTrack">
+
+      <!-- ============ 01 · Hero ============ -->
+      <section class="page page--hero hero fc-hero" id="top" data-page="首屏">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__grid"></div>
+          <div class="aurora aurora--1"></div>
+          <div class="aurora aurora--2"></div>
+          <div class="aurora aurora--3"></div>
+          <div class="noise"></div>
+        </div>
+
+        <div class="hero__inner container">
+          <div class="hero__copy">
+            <div class="eyebrow fade-up" style="--d:60ms">
+              <span class="eyebrow__dot"></span>
+              汐上云端 · 作品 02
+              <span class="eyebrow__tag">Windows</span>
+            </div>
+
+            <h1 class="hero__title" aria-label="让时间，翻一页。">
+              <span class="title-line"><span>让时间，</span></span>
+              <span class="title-line"><span class="grad">翻一页。</span></span>
+            </h1>
+
+            <p class="hero__lead fade-up" style="--d:440ms">
+              为 Windows 做的翻页时钟屏保。<br class="br-d">
+              四套底色、六套艺术主题、六种数字风格，<br class="br-d">
+              屏幕歇下来的时候，时间还在安静地翻。
+            </p>
+
+            <div class="hero__actions fade-up" style="--d:560ms">
+              <a class="btn btn--primary btn--hero magnetic" href="downloads/FlipClock-Screensaver-Portable.zip" download data-dl="flipclock">
+                <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                <span class="btn__label">
+                  <strong>下载便携版</strong>
+                  <small>v2.0.0 · 约 9.6 MB</small>
+                </span>
+              </a>
+              <a class="btn btn--ghost btn--hero" href="#lab">
+                在浏览器里试一试
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+
+            <ul class="hero__facts fade-up" style="--d:680ms">
+              <li>绿色免安装</li>
+              <li>无需管理员权限</li>
+              <li>Windows 10 / 11 · x64</li>
+            </ul>
+          </div>
+
+          <div class="hero__stage" aria-label="翻页时钟外观预览">
+            <div class="stage__glow" aria-hidden="true"></div>
+
+            <div class="fc-monitor">
+              <div class="fc-monitor__frame">
+                <img class="fc-monitor__shot is-active" id="fcHeroShot" src="assets/screens/fc-gallery-01.png" width="640" height="400" alt="翻页时钟：墨黑经典" fetchpriority="high">
+              </div>
+              <div class="fc-monitor__stand" aria-hidden="true"></div>
+
+              <div class="fc-monitor__toggle" role="group" aria-label="切换预览外观">
+                <button type="button" class="is-active" data-shot="assets/screens/fc-gallery-01.png" data-name="墨黑 · 经典" aria-pressed="true">墨黑</button>
+                <button type="button" data-shot="assets/screens/fc-gallery-02.png" data-name="纸白 · 经典" aria-pressed="false">纸白</button>
+                <button type="button" data-shot="assets/screens/fc-gallery-03.png" data-name="巨幕 · 艺术" aria-pressed="false">巨幕</button>
+                <button type="button" data-shot="assets/screens/fc-glass-aurora.png" data-name="液态玻璃 · 极光" aria-pressed="false">玻璃</button>
+              </div>
+
+              <div class="fc-float fc-float--version">
+                <span class="fc-float__dot"></span>
+                <span>
+                  <strong>FlipClock</strong>
+                  <small id="fcHeroName">墨黑 · 经典</small>
+                </span>
+              </div>
+              <div class="fc-float fc-float--badge">
+                <span class="fc-float__ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                <span>
+                  <strong>真正的 Windows 屏保</strong>
+                  <small>.scr · 空闲自动进入</small>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span class="hero__scroll-line"></span>
+          滚动翻页
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">
+            <div class="ticker__group">
+              <span>真 Windows 屏保</span><i>✦</i><span>四套底色</span><i>✦</i><span>六套艺术主题</span><i>✦</i><span>六种数字风格</span><i>✦</i><span>五张壁纸</span><i>✦</i><span>液态玻璃</span><i>✦</i><span>绿色免安装</span><i>✦</i>
+            </div>
+            <div class="ticker__group">
+              <span>真 Windows 屏保</span><i>✦</i><span>四套底色</span><i>✦</i><span>六套艺术主题</span><i>✦</i><span>六种数字风格</span><i>✦</i><span>五张壁纸</span><i>✦</i><span>液态玻璃</span><i>✦</i><span>绿色免安装</span><i>✦</i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · Why ============ -->
+      <section class="page page--why fc-why" id="why" data-page="为什么是翻页时钟">
+        <div class="container page__inner">
+          <div class="why__grid">
+            <div class="why__copy">
+              <h2 class="why__title reveal">屏幕暗下来之前，<br>让时间翻一页。</h2>
+              <ul class="why__rules">
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                  <div>
+                    <strong>真正的 Windows 屏保</strong>
+                  </div>
+                </li>
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+                  <div>
+                    <strong>四套底色，六套艺术主题</strong>
+                  </div>
+                </li>
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+                  <div>
+                    <strong>绿色免安装，不驻留后台</strong>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="why__stage reveal" aria-hidden="true">
+              <div class="why-screen fc-why__screen">
+                <div class="why-screen__bar">
+                  <span class="why-screen__dots"><i></i><i></i><i></i></span>
+                  <span>屏幕保护程序 · 预览</span>
+                </div>
+                <img class="fc-why__shot" src="assets/screens/fc-gallery-01.png" width="640" height="400" alt="" loading="lazy">
+                <div class="fc-why__meta"><i></i>移动鼠标或按任意键退出</div>
+              </div>
+              <div class="why-flow">
+                <span>空闲到点</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span>进入屏保</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                <span>动一下鼠标就退</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats" id="stats">
+            <div class="stat"><strong data-count="4">4</strong><span>套底色</span></div>
+            <div class="stat"><strong data-count="6">6</strong><span>套艺术主题</span></div>
+            <div class="stat"><strong data-count="6">6</strong><span>种数字风格</span></div>
+            <div class="stat"><strong data-count="5">5</strong><span>张壁纸</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · Product showcase ============ -->
+      <section class="page page--product fc-product" id="product" data-page="翻页时钟">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="product-head">
+              <div class="product-head__main">
+                <img class="app-icon" src="assets/flipclock-icon.png" width="78" height="78" alt="翻页时钟图标">
+                <div>
+                  <h2 class="product-head__title">翻页时钟 <span class="ver">2.0.0</span></h2>
+                </div>
+              </div>
+              <div class="product-head__tags">
+                <span>Windows 10 / 11</span><span>x64</span><span>绿色免安装</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase reveal" id="showcase">
+            <div class="showcase__tabs" role="tablist" aria-label="翻页时钟的四种样子" aria-orientation="vertical">
+              <button class="show-tab is-active" type="button" role="tab" id="tab-paper" aria-controls="showPanel" aria-selected="true" data-index="0">
+                <span class="show-tab__num">01</span>
+                <span class="show-tab__text"><strong>纸白</strong></span>
+              </button>
+              <button class="show-tab" type="button" role="tab" id="tab-night" aria-controls="showPanel" aria-selected="false" tabindex="-1" data-index="1">
+                <span class="show-tab__num">02</span>
+                <span class="show-tab__text"><strong>墨黑</strong></span>
+              </button>
+              <button class="show-tab" type="button" role="tab" id="tab-glass" aria-controls="showPanel" aria-selected="false" tabindex="-1" data-index="2">
+                <span class="show-tab__num">03</span>
+                <span class="show-tab__text"><strong>玻璃</strong></span>
+              </button>
+              <button class="show-tab" type="button" role="tab" id="tab-art" aria-controls="showPanel" aria-selected="false" tabindex="-1" data-index="3">
+                <span class="show-tab__num">04</span>
+                <span class="show-tab__text"><strong>艺术</strong></span>
+              </button>
+            </div>
+
+            <div class="showcase__stage" id="showcaseStage">
+              <div class="showcase__glow" aria-hidden="true"></div>
+              <div class="showcase__device" id="showcaseDevice">
+                <img class="show-shot is-active" src="assets/screens/fc-gallery-02.png" width="640" height="400" alt="翻页时钟：纸白主题与经典数字" data-index="0" fetchpriority="high">
+                <img class="show-shot" src="assets/screens/fc-show-1.png" width="640" height="400" alt="翻页时钟：墨黑主题，右下角带秒卡" data-index="1" aria-hidden="true" loading="lazy">
+                <img class="show-shot" src="assets/screens/fc-glass-aurora.png" width="640" height="400" alt="翻页时钟：液态玻璃文字与极光壁纸" data-index="2" aria-hidden="true" loading="lazy">
+                <img class="show-shot" src="assets/screens/fc-gallery-06.png" width="640" height="400" alt="翻页时钟：霓虹艺术主题" data-index="3" aria-hidden="true" loading="lazy">
+              </div>
+              <div class="showcase__caption" id="showPanel" role="tabpanel" aria-labelledby="tab-paper" aria-live="polite">
+                <span class="cap-index" id="capIndex">01 / 04</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 · Gallery ============ -->
+      <section class="page page--gallery page--dark fc-gallery" id="gallery" data-page="外观一览">
+        <div class="container page__inner">
+          <div class="page-head page-head--light reveal">
+            <div class="page-head__row">
+              <h2>八套外观，<br>都是同一页时间。</h2>
+            </div>
+          </div>
+
+          <div class="gallery-rail reveal" id="galleryRail" tabindex="0" role="group" aria-roledescription="carousel" aria-label="翻页时钟外观，共 8 张，可左右滑动浏览">
+            <div class="gallery-slides" id="gallerySlides" role="list">
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-01.png" width="640" height="400" alt="墨黑主题与经典数字" loading="lazy"></div>
+                <div class="gallery-card__text"><span>01</span><h3>墨黑 · 经典</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-02.png" width="640" height="400" alt="纸白主题：深色底配纸色翻页卡" loading="lazy"></div>
+                <div class="gallery-card__text"><span>02</span><h3>纸白 · 经典</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-03.png" width="640" height="400" alt="巨幕艺术主题" loading="lazy"></div>
+                <div class="gallery-card__text"><span>03</span><h3>巨幕 · 艺术</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-04.png" width="640" height="400" alt="杂志艺术主题：拱形纸卡" loading="lazy"></div>
+                <div class="gallery-card__text"><span>04</span><h3>杂志 · 艺术</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-05.png" width="640" height="400" alt="圆章艺术主题：金属圆形表盘" loading="lazy"></div>
+                <div class="gallery-card__text"><span>05</span><h3>圆章 · 艺术</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-06.png" width="640" height="400" alt="霓虹艺术主题" loading="lazy"></div>
+                <div class="gallery-card__text"><span>06</span><h3>霓虹 · 艺术</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-07.png" width="640" height="400" alt="街机艺术主题" loading="lazy"></div>
+                <div class="gallery-card__text"><span>07</span><h3>街机 · 艺术</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/fc-gallery-08.png" width="640" height="400" alt="墨戏艺术主题：水墨手写数字" loading="lazy"></div>
+                <div class="gallery-card__text"><span>08</span><h3>墨戏 · 艺术</h3></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="gallery-foot reveal">
+            <div class="gallery-foot__left">
+              <span class="gallery-foot__count"><b id="galleryFrom">01</b> — <b id="galleryTo">04</b> / 08</span>
+              <span class="gallery-foot__dots" id="galleryDots" aria-label="外观分组"></span>
+            </div>
+            <div class="gallery-foot__right">
+              <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" type="button" aria-label="上一张外观">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <button class="gallery-arrow gallery-arrow--next" id="galleryNext" type="button" aria-label="下一张外观">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 · Details A (fonts + colourways) ============ -->
+      <section class="page page--detail" id="details" data-page="细节 · 数字与底色">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="page-head__row">
+              <h2>先换一种写法，<br>再换一种底色。</h2>
+            </div>
+          </div>
+
+          <div class="bento__grid">
+            <article class="bcard bcard--fc-fonts reveal spotlight">
+              <div class="bcard__copy">
+                <h3>六种写法，<br>各有各的脾气。</h3>
+                <div class="bcard__chips"><span>经典</span><span>晚宴</span><span>时装</span><span>装饰</span><span>手写</span><span>像素</span></div>
+              </div>
+              <div class="fc-fonts" aria-label="六种数字风格预览">
+                <figure class="fc-font"><img src="assets/screens/fc-font-classic.png" width="640" height="360" alt="经典风格数字" loading="lazy"><figcaption>经典</figcaption></figure>
+                <figure class="fc-font"><img src="assets/screens/fc-font-bodoni.png" width="640" height="360" alt="晚宴风格数字" loading="lazy"><figcaption>晚宴</figcaption></figure>
+                <figure class="fc-font"><img src="assets/screens/fc-font-fashion.png" width="640" height="360" alt="时装风格数字" loading="lazy"><figcaption>时装</figcaption></figure>
+                <figure class="fc-font"><img src="assets/screens/fc-font-deco.png" width="640" height="360" alt="装饰风格数字" loading="lazy"><figcaption>装饰</figcaption></figure>
+                <figure class="fc-font"><img src="assets/screens/fc-font-hand.png" width="640" height="360" alt="手写风格数字" loading="lazy"><figcaption>手写</figcaption></figure>
+                <figure class="fc-font"><img src="assets/screens/fc-font-pixel.png" width="640" height="360" alt="像素风格数字" loading="lazy"><figcaption>像素</figcaption></figure>
+              </div>
+            </article>
+
+            <article class="bcard bcard--fc-palette reveal spotlight">
+              <div class="bcard__copy">
+                <h3>四套底色，<br>一套自己调。</h3>
+              </div>
+              <div class="fc-palette" aria-label="四套底色预览">
+                <div class="fc-swatch" style="--bg:#090807;--card:#f4efe6;--digit:#17140f;--ln:rgba(0,0,0,.1);--label:#f2edf5">
+                  <span class="fc-swatch__card"><b>20</b><b>08</b></span>
+                  <small>纸白</small>
+                </div>
+                <div class="fc-swatch" style="--bg:#030405;--card:#1c1c22;--digit:#f4f1e8;--ln:rgba(255,255,255,.1);--label:#e8ecf7">
+                  <span class="fc-swatch__card"><b>20</b><b>08</b></span>
+                  <small>墨黑</small>
+                </div>
+                <div class="fc-swatch" style="--bg:#ece5d8;--card:#fffdf8;--digit:#26211a;--ln:rgba(0,0,0,.08);--label:#5d5346">
+                  <span class="fc-swatch__card"><b>20</b><b>08</b></span>
+                  <small>暖纸</small>
+                </div>
+                <div class="fc-swatch" style="--bg:#101b19;--card:#eee7da;--digit:#17211e;--ln:rgba(0,0,0,.12);--label:#dfe9e2">
+                  <span class="fc-swatch__card"><b>20</b><b>08</b></span>
+                  <small>自定义</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 · Details B (wallpapers + glass) ============ -->
+      <section class="page page--detail" id="detailsB" data-page="细节 · 壁纸与玻璃">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="page-head__row">
+              <h2>把夜色铺满，<br>让文字浮起来。</h2>
+            </div>
+          </div>
+
+          <div class="bento__grid">
+            <article class="bcard bcard--fc-wall reveal spotlight">
+              <div class="bcard__copy">
+                <h3>五张壁纸，<br>铺满整块屏幕。</h3>
+                <div class="bcard__chips"><span>壁纸模糊可调</span><span>压暗强度可调</span><span>支持自定义纯色</span></div>
+              </div>
+              <div class="fc-walls" aria-label="五张壁纸预览">
+                <figure class="fc-wall"><img src="assets/screens/fc-glass-aurora.png" width="640" height="400" alt="极光壁纸" loading="lazy"><figcaption>极光</figcaption></figure>
+                <figure class="fc-wall"><img src="assets/screens/fc-glass-dusk.png" width="640" height="400" alt="暮色壁纸" loading="lazy"><figcaption>暮色</figcaption></figure>
+                <figure class="fc-wall"><img src="assets/screens/fc-glass-ember.png" width="640" height="400" alt="余烬壁纸" loading="lazy"><figcaption>余烬</figcaption></figure>
+                <figure class="fc-wall"><img src="assets/screens/fc-glass-mist.png" width="640" height="400" alt="薄雾壁纸" loading="lazy"><figcaption>薄雾</figcaption></figure>
+                <figure class="fc-wall"><img src="assets/screens/fc-glass-dune.png" width="640" height="400" alt="沙丘壁纸" loading="lazy"><figcaption>沙丘</figcaption></figure>
+              </div>
+            </article>
+
+            <article class="bcard bcard--fc-glass bcard--dark reveal spotlight">
+              <div class="bcard__copy">
+                <h3>文字，是<br>液态玻璃。</h3>
+                <div class="bcard__chips bcard__chips--dark"><span>液态玻璃</span><span>高光描边</span><span>实色可切换</span></div>
+              </div>
+              <div class="fc-glass" aria-hidden="true"><b>20:08</b></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 · Details C (settings + screensaver) ============ -->
+      <section class="page page--detail" id="detailsC" data-page="细节 · 开关与屏保">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="page-head__row">
+              <h2>细节收进开关，<br>屏保交给系统。</h2>
+            </div>
+          </div>
+
+          <div class="bento__grid">
+            <article class="bcard bcard--fc-settings reveal spotlight">
+              <div class="bcard__copy">
+                <h3>开关不多，<br>个个都用得上。</h3>
+              </div>
+              <div class="fc-set" role="group" aria-label="显示选项（可点击体验）">
+                <button class="fc-set__row is-on" type="button" aria-pressed="true"><span>24 小时制</span><span class="fc-toggle"></span></button>
+                <button class="fc-set__row is-on" type="button" aria-pressed="true"><span>显示日期与星期</span><span class="fc-toggle"></span></button>
+                <button class="fc-set__row" type="button" aria-pressed="false"><span>显示秒卡</span><span class="fc-toggle"></span></button>
+                <button class="fc-set__row" type="button" aria-pressed="false"><span>翻页声与音量</span><span class="fc-toggle"></span></button>
+                <button class="fc-set__row is-on" type="button" aria-pressed="true"><span>防烧屏微移</span><span class="fc-toggle"></span></button>
+              </div>
+            </article>
+
+            <article class="bcard bcard--fc-scr bcard--dark reveal spotlight">
+              <div class="bcard__copy">
+                <h3>一台真正的 <span class="fc-ext">.scr</span> 屏保。</h3>
+              </div>
+              <div class="fc-flow" aria-hidden="true">
+                <div class="fc-flow__step">
+                  <span class="fc-flow__ico"><svg class="icon"><use href="#i-clock"/></svg></span>
+                  <strong>空闲到点</strong>
+                </div>
+                <span class="fc-flow__arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                <div class="fc-flow__step is-hot">
+                  <span class="fc-flow__ico"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+                  <strong>全屏翻页</strong>
+                </div>
+                <span class="fc-flow__arrow"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                <div class="fc-flow__step">
+                  <span class="fc-flow__ico"><svg class="icon"><use href="#i-mouse"/></svg></span>
+                  <strong>动一下鼠标即退</strong>
+                </div>
+              </div>
+              <div class="bcard__chips bcard__chips--dark">
+                <span>绿色单文件</span><span>只写当前用户</span><span>无需管理员</span><span>不驻留后台</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 08 · Lab (live preview) ============ -->
+      <section class="page page--lab lab fc-lab" id="lab" data-page="试一试">
+        <div class="container page__inner">
+          <div class="page-head page-head--dark reveal">
+            <div class="page-head__row">
+              <h2>试一试，<br>调成你的样子。</h2>
+            </div>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__controls reveal">
+              <div class="lab-row">
+                <span class="lab-row__label">底色</span>
+                <div class="segmented fc-seg" data-param="theme" role="group" aria-label="底色">
+                  <button type="button" data-value="paper" aria-pressed="false">纸白</button>
+                  <button type="button" data-value="midnight" class="is-active" aria-pressed="true">墨黑</button>
+                  <button type="button" data-value="cream" aria-pressed="false">暖纸</button>
+                </div>
+              </div>
+              <div class="lab-row">
+                <span class="lab-row__label">数字风格</span>
+                <div class="segmented fc-seg" data-param="font" role="group" aria-label="数字风格">
+                  <button type="button" data-value="classic" class="is-active" aria-pressed="true">经典</button>
+                  <button type="button" data-value="bodoni" aria-pressed="false">晚宴</button>
+                  <button type="button" data-value="fashion" aria-pressed="false">时装</button>
+                  <button type="button" data-value="deco" aria-pressed="false">装饰</button>
+                  <button type="button" data-value="hand" aria-pressed="false">手写</button>
+                  <button type="button" data-value="pixel" aria-pressed="false">像素</button>
+                </div>
+              </div>
+              <div class="lab-row">
+                <span class="lab-row__label">文字效果</span>
+                <div class="segmented fc-seg" data-param="effect" role="group" aria-label="文字效果">
+                  <button type="button" data-value="solid" class="is-active" aria-pressed="true">实色</button>
+                  <button type="button" data-value="glass" aria-pressed="false">液态玻璃</button>
+                </div>
+              </div>
+              <div class="lab-row">
+                <span class="lab-row__label">壁纸</span>
+                <div class="segmented fc-seg" data-param="wallpaper" role="group" aria-label="壁纸">
+                  <button type="button" data-value="none" class="is-active" aria-pressed="true">无</button>
+                  <button type="button" data-value="aurora" aria-pressed="false">极光</button>
+                  <button type="button" data-value="dusk" aria-pressed="false">暮色</button>
+                  <button type="button" data-value="ember" aria-pressed="false">余烬</button>
+                  <button type="button" data-value="mist" aria-pressed="false">薄雾</button>
+                  <button type="button" data-value="dune" aria-pressed="false">沙丘</button>
+                </div>
+              </div>
+              <div class="lab-row lab-row--switch">
+                <label for="fcSeconds">显示秒卡</label>
+                <label class="switch">
+                  <input type="checkbox" id="fcSeconds">
+                  <span></span>
+                </label>
+              </div>
+              <div class="lab-row lab-row--switch">
+                <label for="fcFormat">24 小时制</label>
+                <label class="switch">
+                  <input type="checkbox" id="fcFormat" checked>
+                  <span></span>
+                </label>
+              </div>
+              <div class="fc-lab__actions">
+                <a class="btn btn--small btn--outline" href="downloads/FlipClock.html?panel=1" target="_blank" rel="noopener">完整设置面板 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="btn btn--small btn--glass" href="downloads/FlipClock.html" target="_blank" rel="noopener">全屏打开 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+
+            <div class="lab__stage fc-lab__stage reveal" aria-label="翻页时钟实时预览">
+              <div class="fc-lab__screen">
+                <iframe id="fcFrame" title="翻页时钟实时预览" src="downloads/FlipClock.html?ui=0&amp;hint=0&amp;date=1&amp;theme=midnight&amp;font=classic&amp;art=none&amp;effect=solid&amp;wallpaper=none&amp;seconds=0&amp;format=24"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 09 · Guide ============ -->
+      <section class="page page--log log fc-guide" id="log" data-page="使用步骤">
+        <div class="container log__grid page__inner">
+          <div class="log__side">
+            <h2 class="reveal">三步，<br>把它装进屏保。</h2>
+          </div>
+
+          <div class="log__main">
+            <div class="log__scroll" id="logScroll" data-scrollable tabindex="0" role="group" aria-label="使用步骤，可上下滚动">
+              <ol class="timeline">
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">STEP 01</span><span class="timeline__tag">启用</span></div>
+                  <h3>双击「启用屏保.cmd」</h3>
+                  <p>设为当前用户的屏保，沿用系统原来的等待时间，并加入开机静默待命。不需要管理员权限。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">STEP 02</span><span class="timeline__tag">换外观</span></div>
+                  <h3>双击「设置外观.cmd」</h3>
+                  <p>与屏保共用同一份配置，改完立即生效。底色、数字风格、艺术主题、壁纸、液态玻璃与音量都在这里。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">STEP 03</span><span class="timeline__tag">退出</span></div>
+                  <h3>移动鼠标或按任意键</h3>
+                  <p>立刻回到桌面。想彻底停用，运行「停用屏保.cmd」后删掉整个文件夹即可，不留系统文件。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">NOTE 01</span><span class="timeline__tag">首次进入</span></div>
+                  <h3>首次进入要等 1–2 秒？</h3>
+                  <p>首次运行需要初始化浏览器内核配置，之后每次约 1 秒。画面复用本机 Edge 或 Chrome 内核，一般无需另外安装。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">NOTE 02</span><span class="timeline__tag">多屏与密码</span></div>
+                  <h3>主屏显示，密码沿用系统</h3>
+                  <p>屏保在主显示器全屏显示；恢复时的登录密码沿用系统「在恢复时显示登录屏幕」设置，本程序不会改动它。</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 10 · Download + footer ============ -->
+      <section class="page page--download download fc-download" id="download" data-page="下载">
+        <div class="download__bg" aria-hidden="true">
+          <div class="aurora aurora--d1"></div>
+          <div class="aurora aurora--d2"></div>
+          <div class="noise"></div>
+        </div>
+        <div class="container page__inner">
+          <div class="download__card reveal">
+            <img class="download__icon" src="assets/flipclock-icon.png" width="88" height="88" alt="">
+            <h2>把时间，<br>留给屏幕休息的时候。</h2>
+
+            <div class="download__actions">
+              <a class="btn btn--primary btn--hero btn--download magnetic" href="downloads/FlipClock-Screensaver-Portable.zip" download data-dl="flipclock">
+                <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                <span class="btn__label">
+                  <strong>下载便携版</strong>
+                  <small>v2.0.0 · 约 9.6 MB</small>
+                </span>
+              </a>
+              <a class="btn btn--glass btn--hero" href="downloads/FlipClock.html" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+                <span>浏览器直接打开</span>
+              </a>
+              <button class="btn btn--glass btn--hero" id="copyHash" type="button" data-hash="c61efa2634d9b16b02e7c9dc2ee5857616a89feb1e378467987120aa70aaf385">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>复制 SHA-256</span>
+              </button>
+            </div>
+
+            <div class="dl-note" data-dl-note="flipclock" aria-live="polite">累计下载 <b data-dl-count="flipclock">—</b> 次</div>
+
+            <div class="download__meta">
+              <span>Windows 10 / 11</span><span>x64</span><span>绿色免安装</span><span>无需管理员权限</span><span>约 9.6 MB</span>
+            </div>
+
+            <div class="hash" title="FlipClock-Screensaver-Portable.zip SHA-256">
+              <span>SHA-256</span>
+              <code>c61efa2634d9b16b…120aa70aaf385</code>
+            </div>
+
+            <p class="download__note">需本机已安装 Edge 或 Chrome 内核（Windows 10 / 11 自带 Edge）。只写入当前用户的屏保设置与启动项，不写系统目录，可整体删除。</p>
+          </div>
+
+          <a class="coming reveal" href="fudao.html">
+            <div class="coming__label"><span>作品 01</span><span class="coming__dots">· · ·</span></div>
+            <div class="coming__text">
+              <strong>汐云桌面 · 贴在屏幕右缘的侧拉工作台</strong>
+              <span>此刻、今天、桌面、工具，一条纵向流。</span>
+            </div>
+            <span class="coming__go">去看看 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+        </div>
+
+        <footer class="footer">
+          <div class="container footer__inner">
+            <div class="footer__brand">
+              <a class="brand" href="index.html" aria-label="汐上云端 首页">
+                <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+                <span class="brand__text"><strong>汐上云端</strong><small>XISHANG CLOUD</small></span>
+              </a>
+              <p>用一点软件，把桌面还给自己。</p>
+            </div>
+            <div class="footer__cols">
+              <div>
+                <span class="footer__head">作品</span>
+                <a href="flipclock.html#top">翻页时钟</a>
+                <a href="fudao.html">汐云桌面</a>
+                <a href="fudao.html#download">汐云桌面下载</a>
+              </div>
+              <div>
+                <span class="footer__head">探索</span>
+                <a href="#gallery">外观一览</a>
+                <a href="#lab">试一试</a>
+                <a href="#log">使用步骤</a>
+              </div>
+              <div>
+                <span class="footer__head">下载</span>
+                <a href="downloads/FlipClock-Screensaver-Portable.zip" download data-dl="flipclock">便携版 ZIP</a>
+                <a href="downloads/FlipClock.html" target="_blank" rel="noopener">单文件 HTML</a>
+                <a href="#download">系统要求</a>
+              </div>
+            </div>
+          </div>
+          <div class="container footer__bottom">
+            <span>© 2026 汐上云端 XISHANG CLOUD</span>
+            <span>Made quietly, for Windows.</span>
+          </div>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Page dots (filled by app.js, visible only in deck mode) -->
+  <nav class="deck-nav" id="deckNav" aria-label="页面导航" aria-hidden="true"></nav>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="nav.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="flipclock.js" defer></script>
+  <script src="vendor/workbuddy-cloud-sdk.js" defer></script>
+  <script src="cloud.js" defer></script>
+</body>
+</html>

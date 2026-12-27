@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汐云桌面 · 汐上云端 — 不打断，刚刚好。</title>
+  <meta name="description" content="汐云桌面是贴在 Windows 屏幕边缘的侧拉工作台：此刻、今天、桌面、工具，一条纵向流。不抢焦点，用完即隐。">
+  <meta name="theme-color" content="#070a14">
+  <link rel="icon" type="image/png" href="assets/brand.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="汐云桌面 — 不打断，刚刚好。">
+  <meta property="og:description" content="贴在 Windows 屏幕边缘的侧拉工作台。此刻、今天、桌面、工具，一条从上往下的流。">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="paging.css">
+</head>
+<body class="is-product">
+
+  <!-- SVG icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M5 13l6 6 6-6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V8a4 4 0 018 0v2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M8 3v4M16 3v4M4 11h16"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 1.5M9 3h6"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V3.5h6V5M9 10h6M9 14h6"/></symbol>
+      <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 6h9M8.5 6v1.5c0 3-2 5.5-4.5 7M6 10c1 2 2.8 3.8 5 4.5"/><path d="M13 19l4-9 4 9M14.5 16h5"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 012-2h3M20 9V6a2 2 0 00-2-2h-3M4 15v3a2 2 0 002 2h3M20 15v3a2 2 0 01-2 2h-3"/><path d="M7 12h10"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 3 2.5 3-2 3 3"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+      <symbol id="i-zip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M12 4v4M12 10v3M12 15v2"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9a12 12 0 0116 0M7 12.5a8 8 0 0110 0M10 16a3.5 3.5 0 014 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M7 6.5a8 8 0 1010 0"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.5"/><path d="M5 16V6a2 2 0 012-2h9"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 7.8 4 4 0 0119 10.5C19 15.6 12 20 12 20z"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="汐上云端 首页">
+        <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+        <span class="brand__text">
+          <strong>汐上云端</strong>
+          <small>XISHANG CLOUD</small>
+        </span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">首页</a></li>
+          <li class="has-dd is-current">
+            <button class="nav-link is-active" id="navProductsBtn" type="button" aria-expanded="false" aria-controls="navProductsPanel" aria-haspopup="true">
+              产品信息
+              <svg class="icon nav-link__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="nav-dd" id="navProductsPanel">
+              <a class="nav-dd__product" href="flipclock.html">
+                <img class="nav-dd__icon" src="assets/flipclock-icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">翻页时钟 <span class="nav-dd__tag">最新</span></span>
+                  <span class="nav-dd__meta">v2.0.0 · Windows 翻页时钟屏保</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <a class="nav-dd__product nav-dd__product--alt" href="fudao.html" aria-current="page">
+                <img class="nav-dd__icon" src="assets/icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">汐云桌面</span>
+                  <span class="nav-dd__meta">v0.19.61 · Windows 侧拉工作台</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <div class="nav-dd__rule"></div>
+              <div class="nav-dd__quick">
+                <a href="fudao.html#product">功能一览</a>
+                <a href="fudao.html#gallery">界面一览</a>
+                <a href="fudao.html#download">下载</a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link" href="index.html#recommend">软件推荐</a></li>
+          <li><a class="nav-link" href="index.html#about">关于我们</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="version-pill">v0.19.61 · 作品 01</span>
+        <a class="btn btn--nav magnetic" href="#download">下载</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Mobile menu ============ -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="移动端导航">
+      <a href="index.html"><span>01</span>首页</a>
+      <a href="flipclock.html"><span>02</span>翻页时钟<em>最新</em></a>
+      <a href="fudao.html" class="is-current"><span>03</span>汐云桌面</a>
+      <a href="index.html#recommend"><span>04</span>软件推荐</a>
+      <a href="index.html#about"><span>05</span>关于我们</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <span class="version-pill">汐云桌面 v0.19.61</span>
+      <a class="btn btn--primary" href="#download">获取汐云桌面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--glass" href="flipclock.html">看看翻页时钟 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main" class="deck" tabindex="-1">
+    <div class="deck__track" id="deckTrack">
+
+      <!-- ============ 01 · Hero ============ -->
+      <section class="page page--hero hero" id="top" data-page="首屏">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__grid"></div>
+          <div class="aurora aurora--1" data-aurora="1"></div>
+          <div class="aurora aurora--2" data-aurora="2"></div>
+          <div class="aurora aurora--3" data-aurora="3"></div>
+          <div class="noise"></div>
+        </div>
+
+        <div class="hero__inner container">
+          <div class="hero__copy">
+            <div class="eyebrow fade-up" style="--d:60ms">
+              <span class="eyebrow__dot"></span>
+              汐上云端 · 作品 01
+              <span class="eyebrow__tag">Windows</span>
+            </div>
+
+            <h1 class="hero__title" aria-label="不打断，刚刚好。">
+              <span class="title-line"><span>不打断，</span></span>
+              <span class="title-line"><span class="grad">刚刚好。</span></span>
+            </h1>
+
+            <p class="hero__lead fade-up" style="--d:440ms">
+              贴在 Windows 屏幕边缘的侧拉工作台。<br class="br-d">
+              此刻、今天、桌面、工具，一条从上往下的流——<br class="br-d">
+              抬手就够到，用完自己让开。
+            </p>
+
+            <div class="hero__actions fade-up" style="--d:560ms">
+              <a class="btn btn--primary btn--hero magnetic" href="https://github.com/yahaha12128/xiyun-desktop/releases/latest/download/Xiyun-0.19.61-Setup.exe" data-dl="fudao">
+                <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                <span class="btn__label">
+                  <strong>下载 Windows 版</strong>
+                  <small>v0.19.61 · 约 119 MB</small>
+                </span>
+              </a>
+              <a class="btn btn--ghost btn--hero" href="#product">
+                看看它能做什么
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+
+            <ul class="hero__facts fade-up" style="--d:680ms">
+              <li>本地优先</li>
+              <li>无需登录</li>
+              <li>Windows 10 / 11 · x64</li>
+            </ul>
+          </div>
+
+          <div class="hero__stage" id="heroStage" aria-label="汐云桌面界面预览">
+            <div class="stage__glow" data-depth="0.25"></div>
+
+            <!-- faux background windows -->
+            <div class="stage__window stage__window--back" data-depth="0.4" data-rot="-5deg" aria-hidden="true">
+              <div class="win-bar"><i></i><i></i><i></i><span>正在写的文档 — 不被打断</span></div>
+              <div class="win-body">
+                <div class="win-line w-70"></div>
+                <div class="win-line w-90"></div>
+                <div class="win-line w-56"></div>
+                <div class="win-line w-82"></div>
+                <div class="win-line w-40"></div>
+                <div class="win-caret"></div>
+              </div>
+            </div>
+            <div class="stage__window stage__window--mid" data-depth="0.62" data-rot="3.5deg" aria-hidden="true">
+              <div class="win-bar"><i></i><i></i><i></i><span>今天的清单</span></div>
+              <div class="win-body win-body--list">
+                <div class="win-row"><span class="win-check"></span><span class="win-row__t w-60"></span></div>
+                <div class="win-row"><span class="win-check"></span><span class="win-row__t w-80"></span></div>
+                <div class="win-row"><span class="win-check is-done"></span><span class="win-row__t w-48 is-done"></span></div>
+                <div class="win-row"><span class="win-check"></span><span class="win-row__t w-70"></span></div>
+              </div>
+            </div>
+
+            <!-- floating product panel -->
+            <div class="stage__panel" id="stagePanel" data-depth="1">
+              <div class="stage__panel-inner">
+                <img class="stage__shot is-active" id="heroShotA" src="assets/screens/m5.png" width="640" height="1410" alt="汐云桌面深色极光主题：大号时间、待办、日历与桌面应用" fetchpriority="high">
+                <img class="stage__shot" id="heroShotB" src="assets/screens/m5-light.png" width="640" height="1410" alt="汐云桌面浅色樱霞主题" loading="lazy">
+                <div class="stage__sheen" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- theme toggle -->
+            <div class="theme-toggle" role="group" aria-label="切换预览主题">
+              <button type="button" class="is-active" data-theme="aurora">极光</button>
+              <button type="button" data-theme="sakura">樱霞</button>
+            </div>
+
+            <!-- floating chips -->
+            <div class="float-chip float-chip--stat" data-depth="1.35" aria-hidden="true">
+              <span class="chip-ico chip-ico--check"><svg class="icon"><use href="#i-check"/></svg></span>
+              <span class="chip-text"><strong>已同步 13 个应用</strong><small>桌面 · 全部在手边</small></span>
+            </div>
+            <div class="float-chip float-chip--clock" data-depth="1.6" aria-hidden="true">
+              <span class="pulse-dot"></span>
+              <span class="chip-clock">
+                <strong id="liveClock">22:46</strong>
+                <small>此刻 · <span id="liveDate">周四 · 12月25日</span></small>
+              </span>
+            </div>
+
+            <div class="stage__handle" data-depth="1.8" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span class="hero__scroll-line"></span>
+          滚动翻页
+        </div>
+
+        <!-- Ticker strip pinned to the bottom of the first screen -->
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">
+            <div class="ticker__group">
+              <span>不打断当前窗口</span><i>✦</i><span>鼠标移开即贴边</span><i>✦</i><span>全屏自动避让</span><i>✦</i><span>11 个桌面组件</span><i>✦</i><span>24 个内置工具</span><i>✦</i><span>默认隐藏桌面图标</span><i>✦</i><span>本地优先</span><i>✦</i>
+            </div>
+            <div class="ticker__group">
+              <span>不打断当前窗口</span><i>✦</i><span>鼠标移开即贴边</span><i>✦</i><span>全屏自动避让</span><i>✦</i><span>11 个桌面组件</span><i>✦</i><span>24 个内置工具</span><i>✦</i><span>默认隐藏桌面图标</span><i>✦</i><span>本地优先</span><i>✦</i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · Manifesto ============ -->
+      <section class="page page--why" id="why" data-page="为什么是汐云">
+        <div class="container page__inner">
+          <div class="why__grid">
+            <div class="why__copy">
+              <h2 class="why__title reveal">你的桌面，<br>不需要第二个主角。</h2>
+              <ul class="why__rules">
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+                  <div>
+                    <strong>一条从上往下的流</strong>
+                  </div>
+                </li>
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg></span>
+                  <div>
+                    <strong>鼠标移开就贴边</strong>
+                  </div>
+                </li>
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+                  <div>
+                    <strong>全屏时安静退场</strong>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="why__stage reveal" aria-hidden="true">
+              <div class="why-screen">
+                <div class="why-screen__bar">
+                  <span class="why-screen__dots"><i></i><i></i><i></i></span>
+                  <span>你的窗口</span>
+                </div>
+                <div class="why-screen__work">
+                  <span class="why-work__h"></span>
+                  <i style="--w:84%"></i>
+                  <i style="--w:94%"></i>
+                  <i style="--w:66%"></i>
+                  <i style="--w:88%"></i>
+                  <i style="--w:44%"></i>
+                  <span class="why-tag">照常工作，不被打断</span>
+                </div>
+                <div class="why-island">
+                  <img src="assets/screens/m5-narrow.png" width="420" height="1410" alt="" loading="lazy">
+                </div>
+                <span class="why-chip">只占约 ¼ 屏宽</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats" id="stats">
+            <div class="stat"><strong data-count="11">11</strong><span>个桌面组件</span></div>
+            <div class="stat"><strong data-count="24">24</strong><span>个内置工具</span></div>
+            <div class="stat"><strong data-count="4">4</strong><span>段纵向流</span></div>
+            <div class="stat"><strong data-count="0">0</strong><span>个顶栏与 Dock</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · Product showcase ============ -->
+      <section class="page page--product" id="product" data-page="汐云桌面">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="product-head">
+              <div class="product-head__main">
+                <img class="app-icon" src="assets/icon.png" width="78" height="78" alt="汐云桌面图标">
+                <div>
+                  <h2 class="product-head__title">汐云桌面 <span class="ver">0.19.61</span></h2>
+                </div>
+              </div>
+              <div class="product-head__tags">
+                <span>Windows 10 / 11</span><span>x64</span><span>本地优先</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase reveal" id="showcase">
+            <div class="showcase__tabs" role="tablist" aria-label="汐云桌面的四个段落" aria-orientation="vertical">
+              <button class="show-tab is-active" type="button" role="tab" id="tab-now" aria-controls="showPanel" aria-selected="true" data-index="0">
+                <span class="show-tab__num">01</span>
+                <span class="show-tab__text"><strong>此刻</strong></span>
+              </button>
+              <button class="show-tab" type="button" role="tab" id="tab-today" aria-controls="showPanel" aria-selected="false" tabindex="-1" data-index="1">
+                <span class="show-tab__num">02</span>
+                <span class="show-tab__text"><strong>今天</strong></span>
+              </button>
+              <button class="show-tab" type="button" role="tab" id="tab-desk" aria-controls="showPanel" aria-selected="false" tabindex="-1" data-index="2">
+                <span class="show-tab__num">03</span>
+                <span class="show-tab__text"><strong>桌面</strong></span>
+              </button>
+              <button class="show-tab" type="button" role="tab" id="tab-tools" aria-controls="showPanel" aria-selected="false" tabindex="-1" data-index="3">
+                <span class="show-tab__num">04</span>
+                <span class="show-tab__text"><strong>工具</strong></span>
+              </button>
+            </div>
+
+            <div class="showcase__stage" id="showcaseStage">
+              <div class="showcase__glow" aria-hidden="true"></div>
+              <div class="showcase__device" id="showcaseDevice">
+                <img class="show-shot is-active" src="assets/screens/feat-now.png" width="640" height="480" alt="此刻：大号时间、日期天气与下班进度" data-index="0" fetchpriority="high">
+                <img class="show-shot" src="assets/screens/feat-today.png" width="640" height="480" alt="今天：待办清单与带农历的日历" data-index="1" aria-hidden="true" loading="lazy">
+                <img class="show-shot" src="assets/screens/feat-desk.png" width="640" height="480" alt="桌面：归组后的图标与大文件夹九宫格" data-index="2" aria-hidden="true" loading="lazy">
+                <img class="show-shot" src="assets/screens/feat-tools.png" width="640" height="480" alt="工具：音乐控制、番茄钟与便签" data-index="3" aria-hidden="true" loading="lazy">
+              </div>
+              <div class="showcase__caption" id="showPanel" role="tabpanel" aria-labelledby="tab-now" aria-live="polite">
+                <span class="cap-index" id="capIndex">01 / 04</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 · Gallery (8 screens, one-card steps around a ring) ============ -->
+      <section class="page page--gallery page--dark" id="gallery" data-page="界面一览">
+        <div class="container page__inner">
+          <div class="page-head page-head--light reveal">
+            <div class="page-head__row">
+              <h2>每一屏，<br>都是同一套秩序。</h2>
+            </div>
+          </div>
+
+          <div class="gallery-rail reveal" id="galleryRail" tabindex="0" role="group" aria-roledescription="carousel" aria-label="界面截图，共 8 张，可左右滑动浏览">
+            <div class="gallery-slides" id="gallerySlides" role="list">
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5.png" width="640" height="1410" alt="极光主题下的汐云桌面主屏" loading="lazy"></div>
+                <div class="gallery-card__text"><span>01</span><h3>极光 · 此刻</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5-light.png" width="640" height="1410" alt="樱霞浅色主题下的汐云桌面" loading="lazy"></div>
+                <div class="gallery-card__text"><span>02</span><h3>樱霞 · 浅色</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5-grid.png" width="640" height="1410" alt="大文件夹展开后的纯毛玻璃九宫格" loading="lazy"></div>
+                <div class="gallery-card__text"><span>03</span><h3>大文件夹</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5-allapps.png" width="640" height="1410" alt="全部应用浮层，按桌面与文件夹分组" loading="lazy"></div>
+                <div class="gallery-card__text"><span>04</span><h3>全部应用</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5-edit.png" width="640" height="1410" alt="控制中心：完整控制中心面板" loading="lazy"></div>
+                <div class="gallery-card__text"><span>05</span><h3>控制中心</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5-settings.png" width="640" height="1410" alt="设置里的面板与行为页" loading="lazy"></div>
+                <div class="gallery-card__text"><span>06</span><h3>面板与行为</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5-tools.png" width="640" height="1410" alt="工具段中的音乐、番茄钟、便签与控制中心" loading="lazy"></div>
+                <div class="gallery-card__text"><span>07</span><h3>工具段</h3></div>
+              </article>
+              <article class="gallery-card" role="listitem">
+                <div class="gallery-card__img"><img src="assets/screens/m5-narrow-card.png" width="640" height="1410" alt="工具箱：24 个内置工具" loading="lazy"></div>
+                <div class="gallery-card__text"><span>08</span><h3>工具箱</h3></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="gallery-foot reveal">
+            <div class="gallery-foot__left">
+              <span class="gallery-foot__count"><b id="galleryFrom">01</b> — <b id="galleryTo">04</b> / 08</span>
+              <span class="gallery-foot__dots" id="galleryDots" aria-label="界面分组"></span>
+            </div>
+            <div class="gallery-foot__right">
+              <button class="gallery-arrow gallery-arrow--prev" id="galleryPrev" type="button" aria-label="上一张界面">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <button class="gallery-arrow gallery-arrow--next" id="galleryNext" type="button" aria-label="下一张界面">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 · Details A ============ -->
+      <section class="page page--detail" id="details" data-page="细节 · 归组与贴边">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="page-head__row">
+              <h2>把顺手，做成细节。</h2>
+            </div>
+          </div>
+
+          <div class="bento__grid">
+            <!-- A. 自动归组 -->
+            <article class="bcard bcard--group reveal spotlight">
+              <div class="bcard__copy">
+                <h3>散落的图标，<br>一键收进九宫格。</h3>
+                <div class="bcard__chips"><span>一键归组</span><span>可撤销</span><span>小文件夹合并</span></div>
+              </div>
+              <div class="group-demo" id="groupDemo" data-state="scattered">
+                <div class="group-demo__label"><span class="dot"></span> 演示 · 桌面</div>
+
+                <div class="gfile" style="--x:4%;--y:7%;--i:0">
+                  <span class="gfile__ico gfile__ico--doc"><svg class="icon"><use href="#i-doc"/></svg></span>
+                  <span>周报.md</span>
+                </div>
+                <div class="gfile" style="--x:23%;--y:3%;--i:1">
+                  <span class="gfile__ico gfile__ico--img"><svg class="icon"><use href="#i-image"/></svg></span>
+                  <span>海报.png</span>
+                </div>
+                <div class="gfile" style="--x:62%;--y:5%;--i:2">
+                  <span class="gfile__ico gfile__ico--app"><svg class="icon"><use href="#i-grid"/></svg></span>
+                  <span>浏览器</span>
+                </div>
+                <div class="gfile" style="--x:80%;--y:9%;--i:3">
+                  <span class="gfile__ico gfile__ico--zip"><svg class="icon"><use href="#i-zip"/></svg></span>
+                  <span>素材.zip</span>
+                </div>
+                <div class="gfile" style="--x:5%;--y:68%;--i:4">
+                  <span class="gfile__ico gfile__ico--app"><svg class="icon"><use href="#i-music"/></svg></span>
+                  <span>音乐</span>
+                </div>
+                <div class="gfile" style="--x:23%;--y:73%;--i:5">
+                  <span class="gfile__ico gfile__ico--doc"><svg class="icon"><use href="#i-doc"/></svg></span>
+                  <span>方案.docx</span>
+                </div>
+                <div class="gfile" style="--x:62%;--y:71%;--i:6">
+                  <span class="gfile__ico gfile__ico--img"><svg class="icon"><use href="#i-image"/></svg></span>
+                  <span>截图.png</span>
+                </div>
+                <div class="gfile" style="--x:80%;--y:67%;--i:7">
+                  <span class="gfile__ico gfile__ico--zip"><svg class="icon"><use href="#i-zip"/></svg></span>
+                  <span>备份.zip</span>
+                </div>
+
+                <div class="gfolder" aria-hidden="true">
+                  <div class="gfolder__head">
+                    <span class="gfolder__fold"><svg class="icon"><use href="#i-folder"/></svg></span>
+                    <span>文档</span>
+                    <span class="gfolder__count">4</span>
+                  </div>
+                  <div class="gfolder__mini">
+                    <i class="gm gm--doc"><svg class="icon"><use href="#i-doc"/></svg></i>
+                    <i class="gm gm--doc"><svg class="icon"><use href="#i-doc"/></svg></i>
+                    <i class="gm gm--doc"><svg class="icon"><use href="#i-doc"/></svg></i>
+                    <i class="gm gm--more">+5</i>
+                  </div>
+                  <span class="gfolder__label">文档 · 已归组</span>
+                </div>
+
+                <button class="btn btn--small btn--primary group-btn" id="groupBtn" type="button" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+                  <span>自动归组</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- B. 贴边即隐 -->
+            <article class="bcard bcard--edge reveal spotlight">
+              <div class="bcard__copy">
+                <h3>鼠标移开，<br>它只留一条细边。</h3>
+              </div>
+              <div class="edge-demo" id="edgeDemo" aria-label="贴边隐藏演示：把鼠标移到右侧边缘">
+                <div class="edge-demo__tip"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg> 把鼠标移到右缘试试</div>
+                <div class="edge-panel">
+                  <div class="edge-panel__time">22:46</div>
+                  <div class="edge-panel__meta">周四 · 北京 晴 -4°</div>
+                  <div class="edge-panel__bar"><span></span></div>
+                  <div class="edge-panel__row"><i class="edge-dot"></i><span>确认视觉稿</span></div>
+                  <div class="edge-panel__row"><i class="edge-dot"></i><span>整理会议纪要</span></div>
+                </div>
+                <div class="edge-timer"><span>650<small>ms</small></span> 自动贴边</div>
+                <div class="edge-handle" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"/></svg><span></span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 · Details B ============ -->
+      <section class="page page--detail" id="detailsB" data-page="细节 · 翻译与本地">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="page-head__row">
+              <h2>该出现时出现，该退后时退后。</h2>
+            </div>
+          </div>
+
+          <div class="bento__grid">
+            <!-- C. 截图翻译 -->
+            <article class="bcard bcard--trans bcard--dark reveal spotlight">
+              <div class="bcard__copy">
+                <h3>译文，就贴在<br>原文下面。</h3>
+                <div class="bcard__chips bcard__chips--dark"><span>中 / 英 / 日 / 韩 / 法</span><span>原位覆盖</span><span>Esc 即关</span></div>
+              </div>
+              <div class="trans-demo" id="transDemo">
+                <div class="trans-demo__bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="trans-demo__name">article-en.png</span>
+                  <span class="trans-demo__zoom">240%</span>
+                </div>
+                <div class="trans-demo__body">
+                  <div class="trans-line">
+                    <span class="trans-en">The quietest place on your desktop.</span>
+                    <span class="trans-zh">桌面上最安静的一角。</span>
+                  </div>
+                  <div class="trans-line">
+                    <span class="trans-en">Everything you need, right where you are.</span>
+                    <span class="trans-zh">需要的一切，就在手边。</span>
+                  </div>
+                </div>
+                <div class="trans-scan" aria-hidden="true"></div>
+                <button class="btn btn--small btn--primary trans-btn" id="transBtn" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg>
+                  <span>翻译这张截图</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- D. 本地优先 -->
+            <article class="bcard bcard--local bcard--dark reveal spotlight">
+              <div class="local-visual" aria-hidden="true">
+                <span class="local-ring local-ring--1"></span>
+                <span class="local-ring local-ring--2"></span>
+                <span class="local-ring local-ring--3"></span>
+                <span class="local-core"><svg class="icon"><use href="#i-lock"/></svg></span>
+              </div>
+              <div class="bcard__copy">
+                <h3>你的东西，<br>留在你的电脑里。</h3>
+              </div>
+              <ul class="local-list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> API Key 系统加密</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> 备份只存本机</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 不登录，不上传</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 08 · Details C ============ -->
+      <section class="page page--detail" id="detailsC" data-page="细节 · 组件与全屏">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="page-head__row">
+              <h2>组件可增可减，全屏自动让路。</h2>
+            </div>
+          </div>
+
+          <div class="bento__grid">
+            <!-- E. 组件 -->
+            <article class="bcard bcard--widgets reveal spotlight">
+              <div class="widgets-visual" aria-hidden="true">
+                <div class="w-tile w-tile--timer">
+                  <span class="w-timer-ring"><i>25:00</i></span>
+                  <small>番茄钟</small>
+                </div>
+                <div class="w-tile w-tile--note">
+                  <span class="w-note-line"></span><span class="w-note-line w-70"></span><span class="w-note-line w-45"></span>
+                  <small>便签 · 自动保存</small>
+                </div>
+                <div class="w-tile w-tile--count">
+                  <strong>12</strong><span>天后 · 元旦</span>
+                </div>
+                <div class="w-tile w-tile--clip">
+                  <span class="w-clip-row"><i></i><b></b></span>
+                  <span class="w-clip-row"><i></i><b></b></span>
+                  <span class="w-clip-row"><i></i><b class="short"></b></span>
+                  <small>剪贴板历史</small>
+                </div>
+              </div>
+              <div class="bcard__copy">
+                <h3>十一个组件，<br>按需添减。</h3>
+              </div>
+            </article>
+
+            <!-- F. 全屏避让 -->
+            <article class="bcard bcard--fullscreen reveal spotlight" id="fsCard">
+              <div class="bcard__copy">
+                <h3>全屏时，<br>它安静退场。</h3>
+              </div>
+              <div class="fs-demo" id="fsDemo">
+                <div class="fs-screen">
+                  <div class="fs-wall"></div>
+                  <div class="fs-panel">
+                    <span class="fs-panel__time">22:46</span>
+                    <i class="fs-panel__line"></i>
+                    <i class="fs-panel__line fs-panel__line--short"></i>
+                    <i class="fs-panel__line"></i>
+                  </div>
+                  <div class="fs-full">
+                    <span class="fs-full__badge"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> 全屏播放中</span>
+                    <span class="fs-full__bar"><i></i></span>
+                  </div>
+                  <div class="fs-hint">汐云桌面已自动收起</div>
+                </div>
+                <button class="btn btn--small btn--outline-dark fs-btn" id="fsBtn" type="button" aria-pressed="false">
+                  <span>进入全屏</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 09 · Tools ============ -->
+      <section class="page page--tools tools section--dark" id="tools" data-page="工具箱">
+        <div class="tools__glow" aria-hidden="true"></div>
+        <div class="container page__inner">
+          <div class="page-head page-head--dark reveal">
+            <div class="page-head__row">
+              <h2>24 个工具，收进同一只抽屉。</h2>
+            </div>
+          </div>
+
+          <div class="tools__grid">
+            <article class="tool-cat reveal spotlight" style="--cat:#8fb0ff; --d:0ms">
+              <div class="tool-cat__head">
+                <span class="tool-cat__letter">A</span>
+                <h3>截屏与识别</h3>
+              </div>
+              <div class="tool-pills">
+                <span>自由截图</span><span>录屏</span><span>OCR 截图识字</span><span>翻译</span><span>二维码生成与识别</span>
+              </div>
+            </article>
+
+            <article class="tool-cat reveal spotlight" style="--cat:#c4a6ff; --d:80ms">
+              <div class="tool-cat__head">
+                <span class="tool-cat__letter">B</span>
+                <h3>文档与 PDF</h3>
+              </div>
+              <div class="tool-pills">
+                <span>PDF 工具</span><span>PDF 转 Word</span><span>PDF 盖章</span><span>图片转 PDF</span><span>发票 / 票据整理</span><span>扫描件增强</span>
+              </div>
+            </article>
+
+            <article class="tool-cat reveal spotlight" style="--cat:#7be0ff; --d:160ms">
+              <div class="tool-cat__head">
+                <span class="tool-cat__letter">C</span>
+                <h3>计算与文字</h3>
+              </div>
+              <div class="tool-pills">
+                <span>计算器</span><span>单位换算</span><span>汇率换算</span><span>数字转人民币大写</span><span>同义词查询</span><span>文档对比</span>
+              </div>
+            </article>
+
+            <article class="tool-cat reveal spotlight" style="--cat:#ffb37a; --d:240ms">
+              <div class="tool-cat__head">
+                <span class="tool-cat__letter">D</span>
+                <h3>实用小工具</h3>
+              </div>
+              <div class="tool-pills">
+                <span>局域网快传</span><span>密码生成器</span><span>计时器及秒表</span><span>年龄计算器</span><span>星座运势测算</span><span>键盘 / 手柄测试</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="tools__marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>截图 · 翻译 · 录屏 · OCR · PDF 工具 · 发票整理 · 文档对比 · 扫描件增强 · 快传 · 二维码 · 密码生成 · 汇率换算 · 计时器 · 星座 ·</span>
+            <span>截图 · 翻译 · 录屏 · OCR · PDF 工具 · 发票整理 · 文档对比 · 扫描件增强 · 快传 · 二维码 · 密码生成 · 汇率换算 · 计时器 · 星座 ·</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 10 · Snowvelvet ============ -->
+      <!-- ============ 11 · Playground ============ -->
+      <section class="page page--lab lab section--dark" id="lab" data-page="手感实验室">
+        <div class="container page__inner">
+          <div class="page-head page-head--dark reveal">
+            <div class="page-head__row">
+              <h2>好手感，是调出来的。</h2>
+            </div>
+          </div>
+
+          <div class="lab__grid">
+            <div class="lab__controls reveal">
+              <div class="lab-row">
+                <label for="labBlur">毛玻璃强度 <output id="labBlurOut" for="labBlur">24px</output></label>
+                <input type="range" id="labBlur" min="0" max="40" value="24" step="1">
+              </div>
+              <div class="lab-row">
+                <label for="labRadius">卡片圆角 <output id="labRadiusOut" for="labRadius">22px</output></label>
+                <input type="range" id="labRadius" min="8" max="34" value="22" step="1">
+              </div>
+              <div class="lab-row">
+                <span class="lab-row__label">强调色</span>
+                <div class="swatches" id="labSwatches" role="group" aria-label="强调色">
+                  <button type="button" class="is-active" data-accent="#8FB0FF" style="--c:#8FB0FF" aria-label="星蓝"></button>
+                  <button type="button" data-accent="#B69CFF" style="--c:#B69CFF" aria-label="暮紫"></button>
+                  <button type="button" data-accent="#FF9EC4" style="--c:#FF9EC4" aria-label="樱粉"></button>
+                  <button type="button" data-accent="#6FE0D0" style="--c:#6FE0D0" aria-label="青碧"></button>
+                  <button type="button" data-accent="#FFB27A" style="--c:#FFB27A" aria-label="暖橙"></button>
+                </div>
+              </div>
+              <div class="lab-row">
+                <span class="lab-row__label">面板宽度</span>
+                <div class="segmented" id="labWidth" role="group" aria-label="面板宽度">
+                  <button type="button" data-width="300">窄</button>
+                  <button type="button" data-width="480" class="is-active">标准</button>
+                  <button type="button" data-width="640">宽</button>
+                </div>
+              </div>
+              <div class="lab-row lab-row--switch">
+                <label for="labMagnet">磁吸主按钮</label>
+                <label class="switch">
+                  <input type="checkbox" id="labMagnet" checked>
+                  <span></span>
+                </label>
+              </div>
+
+              <pre class="lab__code" id="labCode"></pre>
+              <button class="btn btn--small btn--outline lab__copy" id="labCopy" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>复制这组参数</span>
+              </button>
+            </div>
+
+            <div class="lab__stage reveal" id="labStage" aria-label="汐云桌面材质实时预览">
+              <div class="lab-desktop" id="labDesktop">
+                <div class="lab-desktop__hint">实时预览</div>
+                <div class="lab-panel" id="labPanel" style="--lab-w:480; --lab-blur:24px; --lab-radius:22px; --lab-accent:#8FB0FF">
+                  <div class="lab-panel__top">
+                    <span class="lab-time">22:46</span>
+                    <span class="lab-weather">北京 · 晴 -4°</span>
+                  </div>
+                  <div class="lab-bar"><span></span></div>
+                  <div class="lab-panel__todo">
+                    <span class="lab-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <span>确认本周视觉稿</span>
+                    <small>1 / 3</small>
+                  </div>
+                  <div class="lab-tiles">
+                    <span class="lab-tile"><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg></span>
+                    <span class="lab-tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+                    <span class="lab-tile"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span>
+                    <span class="lab-tile"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span>
+                    <span class="lab-tile"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+                    <span class="lab-tile"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+                  </div>
+                  <div class="lab-panel__foot">
+                    <button class="lab-magnet magnetic" id="labMagnetBtn" type="button">主按钮</button>
+                    <span class="lab-panel__status"><i></i> 已同步</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 12 · Changelog ============ -->
+      <section class="page page--log log" id="log" data-page="更新日志">
+        <div class="container log__grid page__inner">
+          <div class="log__side">
+            <h2 class="reveal">一直在长，<br>但从不变吵。</h2>
+          </div>
+
+          <div class="log__main">
+            <div class="log__scroll" id="logScroll" data-scrollable tabindex="0" role="group" aria-label="版本时间线，可上下滚动">
+              <ol class="timeline">
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">0.19.61</span><span class="timeline__tag">当前版本</span></div>
+                  <h3>换名，也换了新面孔。</h3>
+                  <p>应用更名为汐云桌面，关于页挂上「汐上云端」；默认隐藏 Windows 桌面图标，可在设置里随时关闭；启用全新的云与潮汐图标。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">0.19.58</span></div>
+                  <h3>截图，不再变灰。</h3>
+                  <p>快捷键截图改用冻结底图，框选时屏幕保持原样；全屏应用时自动让开。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">0.19.57</span></div>
+                  <h3>工具箱，一步直达</h3>
+                  <p>控制中心新增「工具箱」入口，截图、OCR、翻译、录屏与 PDF 工具随手打开。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">0.19.55</span></div>
+                  <h3>更轻的桌面</h3>
+                  <p>移除桌宠与 AI 助手，只保留翻译接口；桌面流、11 个组件和工具箱继续留下。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">0.19.0</span></div>
+                  <h3>界面与工具再整理</h3>
+                  <p>这一刻、今天、桌面、工具四段纵向流定型，OCR、截图翻译、文件与 PDF 工具陆续接入。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">0.12.0</span></div>
+                  <h3>工具箱成形</h3>
+                  <p>截图、翻译、OCR、图片、文件、PDF、网络与快传，收进同一只抽屉。</p>
+                </li>
+                <li class="timeline__item reveal">
+                  <div class="timeline__meta"><span class="timeline__ver">0.7.0</span></div>
+                  <h3>纵向流定型</h3>
+                  <p>此刻 → 今天 → 桌面 → 工具。面板第一次不像手机主屏，而像一条往下延伸的流。</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 13 · Download + footer ============ -->
+      <section class="page page--download download" id="download" data-page="下载">
+        <div class="download__bg" aria-hidden="true">
+          <div class="aurora aurora--d1"></div>
+          <div class="aurora aurora--d2"></div>
+          <div class="noise"></div>
+        </div>
+        <div class="container page__inner">
+          <div class="download__card reveal">
+            <img class="download__icon" src="assets/icon.png" width="88" height="88" alt="">
+            <h2>把汐云，<br>放到你的桌面上。</h2>
+
+            <div class="download__actions">
+              <a class="btn btn--primary btn--hero btn--download magnetic" href="https://github.com/yahaha12128/xiyun-desktop/releases/latest/download/Xiyun-0.19.61-Setup.exe" data-dl="fudao">
+                <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                <span class="btn__label">
+                  <strong>下载 Windows 安装包</strong>
+                  <small>v0.19.61 · 约 119 MB</small>
+                </span>
+              </a>
+              <button class="btn btn--glass btn--hero" id="copyHash" type="button" data-hash="6B0219B3150DFC405B04B55C7076DCC1194EB75C7582A1F7E4EC2310BAC4C1DB">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>复制 SHA-256</span>
+              </button>
+            </div>
+
+            <div class="dl-note" data-dl-note="fudao" aria-live="polite">累计下载 <b data-dl-count="fudao">—</b> 次</div>
+
+            <div class="download__meta">
+              <span>Windows 10 1903+ / 11</span><span>x64</span><span>NSIS 安装包</span><span>约 119 MB</span>
+            </div>
+
+            <div class="hash" title="Xiyun-0.19.61-Setup.exe SHA-256">
+              <span>SHA-256</span>
+              <code>6B0219B3150DFC40…BAC4C1DB</code>
+            </div>
+          </div>
+
+          <a class="coming reveal" href="flipclock.html">
+            <div class="coming__label"><span>作品 02</span><span class="coming__dots">· · ·</span></div>
+            <div class="coming__text">
+              <strong>翻页时钟 · 已经上线</strong>
+              <span>屏幕歇下来的时候，替你看着时间。</span>
+            </div>
+            <span class="coming__go">去看看 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+        </div>
+
+        <!-- Footer lives inside the final screen so the deck ends on download + footer together -->
+        <footer class="footer">
+          <div class="container footer__inner">
+            <div class="footer__brand">
+              <a class="brand" href="index.html" aria-label="汐上云端 首页">
+                <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+                <span class="brand__text"><strong>汐上云端</strong><small>XISHANG CLOUD</small></span>
+              </a>
+              <p>用一点软件，把桌面还给自己。</p>
+            </div>
+            <div class="footer__cols">
+              <div>
+                <span class="footer__head">作品</span>
+                <a href="#product">汐云桌面</a>
+                <a href="#gallery">界面一览</a>
+                <a href="#log">更新日志</a>
+              </div>
+              <div>
+                <span class="footer__head">探索</span>
+                <a href="#details">细节</a>
+                <a href="#tools">工具箱</a>
+                                <a href="#lab">手感实验室</a>
+              </div>
+              <div>
+                <span class="footer__head">下载</span>
+                <a href="https://github.com/yahaha12128/xiyun-desktop/releases/latest/download/Xiyun-0.19.61-Setup.exe" data-dl="fudao">Windows 版</a>
+                <a href="#download">系统要求</a>
+                <a href="flipclock.html">翻页时钟</a>
+              </div>
+            </div>
+          </div>
+          <div class="container footer__bottom">
+            <span>© 2026 汐上云端 XISHANG CLOUD</span>
+            <span>Made quietly, for Windows.</span>
+          </div>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Page dots (filled by app.js, visible only in deck mode) -->
+  <nav class="deck-nav" id="deckNav" aria-label="页面导航" aria-hidden="true"></nav>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="nav.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="vendor/workbuddy-cloud-sdk.js" defer></script>
+  <script src="cloud.js" defer></script>
+</body>
+</html>
