@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汐上云端 XISHANG CLOUD — 做安静、耐用的电脑软件</title>
+  <meta name="description" content="汐上云端是一个独立软件工作室。作品 02 翻页时钟屏保，让屏幕休息时翻一页时间；作品 01 汐云桌面，贴在 Windows 屏幕右缘的侧拉工作台。">
+  <meta name="theme-color" content="#f8faff">
+  <link rel="icon" type="image/png" href="assets/brand.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="汐上云端 XISHANG CLOUD">
+  <meta property="og:description" content="做安静、耐用的电脑软件。作品 02：翻页时钟屏保；作品 01：汐云桌面。">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="paging.css">
+</head>
+<body class="is-home">
+
+  <!-- SVG icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 1 9-4 14-11 14H5z"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header site-header--light" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="汐上云端 首页">
+        <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+        <span class="brand__text">
+          <strong>汐上云端</strong>
+          <small>XISHANG CLOUD</small>
+        </span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a class="nav-link is-active" data-nav="home" href="#home">首页</a></li>
+          <li class="has-dd">
+            <button class="nav-link" id="navProductsBtn" type="button" aria-expanded="false" aria-controls="navProductsPanel" aria-haspopup="true" data-nav="products">
+              产品信息
+              <svg class="icon nav-link__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="nav-dd" id="navProductsPanel">
+              <a class="nav-dd__product" href="flipclock.html">
+                <img class="nav-dd__icon" src="assets/flipclock-icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">翻页时钟 <span class="nav-dd__tag">最新</span></span>
+                  <span class="nav-dd__meta">v2.0.0 · Windows 翻页时钟屏保</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <a class="nav-dd__product nav-dd__product--alt" href="fudao.html">
+                <img class="nav-dd__icon" src="assets/icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">汐云桌面</span>
+                  <span class="nav-dd__meta">v0.19.61 · Windows 侧拉工作台</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <div class="nav-dd__rule"></div>
+              <div class="nav-dd__quick">
+                <a href="#products">产品概览</a>
+                <a href="flipclock.html">翻页时钟</a>
+                <a href="fudao.html">汐云桌面</a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link" data-nav="recommend" href="#recommend">软件推荐</a></li>
+          <li><a class="nav-link" data-nav="about" href="#about">关于我们</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--nav" href="flipclock.html#download">下载</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Mobile menu ============ -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="移动端导航">
+      <a href="#home"><span>01</span>首页</a>
+      <a href="flipclock.html"><span>02</span>翻页时钟<em>最新</em></a>
+      <a href="fudao.html"><span>03</span>汐云桌面</a>
+      <a href="#recommend"><span>04</span>软件推荐</a>
+      <a href="#about"><span>05</span>关于我们</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <span class="version-pill">翻页时钟 v2.0.0 · 最新</span>
+      <a class="btn btn--primary" href="flipclock.html">进入翻页时钟 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--glass" href="fudao.html">了解汐云桌面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main" class="deck" tabindex="-1">
+    <div class="deck__track" id="deckTrack">
+
+    <!-- ============ 首页 · 汐上云端 ============ -->
+    <section class="page hh-hero hh-hero--brand" id="home">
+      <div class="hh-hero__bg" aria-hidden="true">
+        <span class="hh-blob hh-blob--1"></span>
+        <span class="hh-blob hh-blob--2"></span>
+        <span class="hh-blob hh-blob--3"></span>
+        <span class="hh-dots"></span>
+      </div>
+
+      <span class="hh-hero__vtext" aria-hidden="true">XISHANG CLOUD — CALM SOFTWARE FOR YOUR DESKTOP — EST. 2026</span>
+
+      <div class="hh-hero__inner hh-hero__inner--brand">
+        <p class="hh-kicker"><span></span>独立软件工作室 · EST. 2026</p>
+        <h1 class="hh-brandname">
+          <span class="hh-brandname__cn">汐上云端</span>
+          <span class="hh-brandname__en">XISHANG CLOUD</span>
+        </h1>
+        <span class="hh-rule" aria-hidden="true"></span>
+        <p class="hh-lead">做安静、耐用的电脑软件。</p>
+      </div>
+
+      <a class="hh-scroll" href="#products" aria-label="向下滚动到作品集">
+        <span class="hh-scroll__mouse"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg></span>
+        <span class="hh-scroll__line" aria-hidden="true"></span>
+        <span class="hh-scroll__text">SCROLL</span>
+      </a>
+    </section>
+
+    <!-- ============ 01 · 作品集（左右滑动切换） ============ -->
+    <section class="page hh-section hh-works" id="products">
+      <div class="container">
+        <div class="hh-carousel" id="worksCarousel" data-reveal>
+          <div class="hh-carousel__viewport" id="worksViewport" role="region" aria-roledescription="carousel" aria-label="作品集" tabindex="0">
+            <div class="hh-carousel__track" id="worksTrack">
+
+              <!-- 作品 02 · 翻页时钟 -->
+              <article class="hh-work hh-work--fc is-current" aria-label="作品 02 · 翻页时钟">
+                <div class="hh-work__copy">
+                  <h3>翻页时钟</h3>
+                  <p class="hh-work__en">FLIPCLOCK SCREENSAVER</p>
+                  <p class="hh-work__desc">屏幕休息时，替你看着时间。四套底色、六套艺术主题、六种数字风格，真正的 Windows 屏保，绿色免安装。</p>
+
+                  <dl class="hh-specs">
+                    <div><dt>版本</dt><dd>v2.0.0</dd></div>
+                    <div><dt>平台</dt><dd>Windows 10 / 11 · x64</dd></div>
+                    <div><dt>体积</dt><dd>约 9.6 MB</dd></div>
+                  </dl>
+
+                  <div class="hh-work__actions">
+                    <a class="hh-btn hh-btn--ink" href="flipclock.html">进入产品页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    <a class="hh-btn hh-btn--line" href="downloads/FlipClock-Screensaver-Portable.zip" download data-dl="flipclock"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> 下载便携版</a>
+                  </div>
+                  <div class="dl-note" data-dl-note="flipclock" aria-live="polite">累计下载 <b data-dl-count="flipclock">—</b> 次</div>
+                </div>
+
+                <a class="hh-work__visual hh-work__visual--fc" href="flipclock.html" aria-label="进入翻页时钟产品页">
+                  <span class="hh-work__glow" aria-hidden="true"></span>
+                  <img class="hh-work__shot hh-work__shot--back" src="assets/screens/fc-gallery-06.png" width="640" height="400" alt="" loading="lazy" decoding="async">
+                  <img class="hh-work__shot hh-work__shot--front" src="assets/screens/fc-gallery-01.png" width="640" height="400" alt="翻页时钟墨黑经典界面" loading="lazy" decoding="async">
+                  <span class="hh-work__pill"><i></i>v2.0.0 · 最新</span>
+                  <span class="hh-work__go">进入产品页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+                </a>
+              </article>
+
+              <!-- 作品 01 · 汐云桌面 -->
+              <article class="hh-work" aria-label="作品 01 · 汐云桌面">
+                <div class="hh-work__copy">
+                  <h3>汐云桌面</h3>
+                  <p class="hh-work__en">FUDAO DESKTOP</p>
+                  <p class="hh-work__desc">贴在 Windows 屏幕右缘的侧拉工作台。此刻、今天、桌面、工具收进一条纵向流，不抢焦点，用完即隐。</p>
+
+                  <dl class="hh-specs">
+                    <div><dt>版本</dt><dd>v0.19.61</dd></div>
+                    <div><dt>平台</dt><dd>Windows 10 / 11 · x64</dd></div>
+                    <div><dt>体积</dt><dd>约 119 MB</dd></div>
+                  </dl>
+
+                  <div class="hh-work__actions">
+                    <a class="hh-btn hh-btn--ink" href="fudao.html">进入产品页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    <a class="hh-btn hh-btn--line" href="https://github.com/yahaha12128/xiyun-desktop/releases/latest/download/Xiyun-0.19.61-Setup.exe" data-dl="fudao"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> 下载安装包</a>
+                  </div>
+                  <div class="dl-note" data-dl-note="fudao" aria-live="polite">累计下载 <b data-dl-count="fudao">—</b> 次</div>
+                </div>
+
+                <a class="hh-work__visual" href="fudao.html" aria-label="进入汐云桌面产品页">
+                  <span class="hh-work__glow" aria-hidden="true"></span>
+                  <img class="hh-work__shot hh-work__shot--back" src="assets/screens/m5-light.png" width="640" height="1410" alt="" loading="lazy" decoding="async">
+                  <img class="hh-work__shot hh-work__shot--front" src="assets/screens/m5.png" width="640" height="1410" alt="汐云桌面主界面" loading="lazy" decoding="async">
+                  <span class="hh-work__pill"><i></i>v0.19.61 · 稳定版</span>
+                  <span class="hh-work__go">进入产品页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+                </a>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="hh-carousel__bar">
+            <div class="hh-carousel__nav">
+              <button class="hh-carousel__btn hh-carousel__btn--prev" id="worksPrev" type="button" aria-label="上一款作品">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <button class="hh-carousel__btn" id="worksNext" type="button" aria-label="下一款作品">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+            <div class="hh-carousel__dots" id="worksDots" role="tablist" aria-label="选择作品">
+              <button type="button" role="tab" class="is-active" aria-selected="true" aria-label="翻页时钟"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="汐云桌面"></button>
+            </div>
+            <span class="hh-carousel__count" aria-hidden="true"><b id="worksNow">01</b> / 02</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · 软件推荐 ============ -->
+    <section class="page hh-section hh-recommend" id="recommend">
+      <div class="container">
+        <header class="hh-head hh-head--rec" data-reveal>
+          <h2>好用的软件</h2>
+        </header>
+
+        <div class="hh-rec-grid">
+          <a class="hh-rec" href="https://www.voidtools.com/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <span class="hh-rec__top"><span class="hh-rec__no">01</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
+            <h3>Everything</h3>
+            <p>输入几个字母，文件立刻出现。</p>
+            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+          <a class="hh-rec" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener noreferrer" data-reveal style="--d:60ms">
+            <span class="hh-rec__top"><span class="hh-rec__no">02</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
+            <h3>PowerToys</h3>
+            <p>窗口分区、批量重命名，一整套顺手的小工具。</p>
+            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+          <a class="hh-rec" href="https://www.7-zip.org/" target="_blank" rel="noopener noreferrer" data-reveal style="--d:120ms">
+            <span class="hh-rec__top"><span class="hh-rec__no">03</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
+            <h3>7-Zip</h3>
+            <p>安静、免费，几乎什么格式都能拆。</p>
+            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+          <a class="hh-rec" href="https://getsharex.com/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <span class="hh-rec__top"><span class="hh-rec__no">04</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
+            <h3>ShareX</h3>
+            <p>截图、录屏、上传，串成一条流水线。</p>
+            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+          <a class="hh-rec" href="https://obsproject.com/" target="_blank" rel="noopener noreferrer" data-reveal style="--d:60ms">
+            <span class="hh-rec__top"><span class="hh-rec__no">05</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
+            <h3>OBS Studio</h3>
+            <p>多场景切换稳定，录屏也靠它。</p>
+            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+          <a class="hh-rec" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer" data-reveal style="--d:120ms">
+            <span class="hh-rec__top"><span class="hh-rec__no">06</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
+            <h3>Obsidian</h3>
+            <p>笔记是留在本机的纯文本，随时带走。</p>
+            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 · 关于我们 ============ -->
+    <section class="page hh-section hh-about" id="about">
+      <div class="hh-about__bg" aria-hidden="true"></div>
+      <div class="container">
+        <header class="hh-head hh-head--dark hh-about__head" data-reveal>
+          <h2>做安静、耐用、<br>留在你电脑里的软件。</h2>
+          <p class="hh-about__lead">汐上云端是一个独立软件工作室，2026 年从桌面工具开始。我们相信软件不必抢注意力：需要时在，不需要时退后。汐云桌面守在屏幕右缘，翻页时钟守在屏幕歇下来的时刻。</p>
+        </header>
+      </div>
+
+      <!-- Footer -->
+      <footer class="hh-footer">
+        <div class="container">
+          <div class="hh-footer__main">
+            <div class="hh-footer__brand">
+              <a class="brand" href="#home" aria-label="汐上云端 首页">
+                <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+                <span class="brand__text">
+                  <strong>汐上云端</strong>
+                  <small>XISHANG CLOUD</small>
+                </span>
+              </a>
+              <span class="hh-footer__slogan">不打断，刚刚好。</span>
+            </div>
+            <nav class="hh-footer__cols" aria-label="页脚导航">
+              <div>
+                <span class="hh-footer__head">作品</span>
+                <a href="flipclock.html">翻页时钟</a>
+                <a href="fudao.html">汐云桌面</a>
+                <a href="flipclock.html#gallery">外观一览</a>
+              </div>
+              <div>
+                <span class="hh-footer__head">工作室</span>
+                <a href="#products">作品集</a>
+                <a href="#recommend">软件推荐</a>
+                <a href="#about">关于我们</a>
+              </div>
+            </nav>
+          </div>
+          <div class="hh-footer__bottom">
+            <span>© 2026 汐上云端 XISHANG CLOUD</span>
+            <span>Windows 10 1903+ / 11 · x64</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+    </div>
+  </main>
+
+  <nav class="deck-nav" id="deckNav" aria-label="页面导航" aria-hidden="true"></nav>
+
+  <script src="nav.js" defer></script>
+  <script src="home.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="vendor/workbuddy-cloud-sdk.js" defer></script>
+  <script src="cloud.js" defer></script>
+</body>
+</html>
