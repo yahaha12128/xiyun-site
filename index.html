@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>汐上云端 XISHANG CLOUD — 做安静、耐用的电脑软件</title>
-  <meta name="description" content="汐上云端是一个独立软件工作室。作品 02 翻页时钟屏保，让屏幕休息时翻一页时间；作品 01 汐云桌面，贴在 Windows 屏幕右缘的侧拉工作台。">
+  <meta name="description" content="汐上云端是一个独立软件工作室。作品 03 汐云文本校准，双栏对照每一处删改；作品 02 翻页时钟屏保，让屏幕休息时翻一页时间；作品 01 汐云桌面，贴在 Windows 屏幕右缘的侧拉工作台。">
   <meta name="theme-color" content="#f8faff">
   <link rel="icon" type="image/png" href="assets/brand.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="汐上云端 XISHANG CLOUD">
-  <meta property="og:description" content="做安静、耐用的电脑软件。作品 02：翻页时钟屏保；作品 01：汐云桌面。">
+  <meta property="og:description" content="做安静、耐用的电脑软件。作品 03：汐云文本校准；作品 02：翻页时钟屏保；作品 01：汐云桌面。">
   <meta property="og:image" content="assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -62,10 +62,18 @@
               <svg class="icon nav-link__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
             </button>
             <div class="nav-dd" id="navProductsPanel">
-              <a class="nav-dd__product" href="flipclock.html">
+              <a class="nav-dd__product" href="textcal.html">
+                <img class="nav-dd__icon" src="assets/textcal-icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">汐云文本校准 <span class="nav-dd__tag">最新</span></span>
+                  <span class="nav-dd__meta">v1.0.0 · Windows 文档对比工具</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <a class="nav-dd__product nav-dd__product--alt" href="flipclock.html">
                 <img class="nav-dd__icon" src="assets/flipclock-icon.png" width="46" height="46" alt="">
                 <span class="nav-dd__text">
-                  <span class="nav-dd__name">翻页时钟 <span class="nav-dd__tag">最新</span></span>
+                  <span class="nav-dd__name">翻页时钟</span>
                   <span class="nav-dd__meta">v2.0.0 · Windows 翻页时钟屏保</span>
                 </span>
                 <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -81,6 +89,7 @@
               <div class="nav-dd__rule"></div>
               <div class="nav-dd__quick">
                 <a href="#products">产品概览</a>
+                <a href="textcal.html">汐云文本校准</a>
                 <a href="flipclock.html">翻页时钟</a>
                 <a href="fudao.html">汐云桌面</a>
               </div>
@@ -104,14 +113,15 @@
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <nav class="mobile-menu__links" aria-label="移动端导航">
       <a href="#home"><span>01</span>首页</a>
-      <a href="flipclock.html"><span>02</span>翻页时钟<em>最新</em></a>
-      <a href="fudao.html"><span>03</span>汐云桌面</a>
-      <a href="recommend.html"><span>04</span>软件推荐</a>
-      <a href="#about"><span>05</span>关于我们</a>
+      <a href="textcal.html"><span>02</span>汐云文本校准<em>最新</em></a>
+      <a href="flipclock.html"><span>03</span>翻页时钟</a>
+      <a href="fudao.html"><span>04</span>汐云桌面</a>
+      <a href="recommend.html"><span>05</span>软件推荐</a>
+      <a href="#about"><span>06</span>关于我们</a>
     </nav>
     <div class="mobile-menu__foot">
-      <span class="version-pill">翻页时钟 v2.0.0 · 最新</span>
-      <a class="btn btn--primary" href="flipclock.html">进入翻页时钟 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <span class="version-pill">汐云文本校准 v1.0.0 · 最新</span>
+      <a class="btn btn--primary" href="textcal.html">进入汐云文本校准 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="btn btn--glass" href="fudao.html">了解汐云桌面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </div>
   </div>
@@ -154,8 +164,35 @@
           <div class="hh-carousel__viewport" id="worksViewport" role="region" aria-roledescription="carousel" aria-label="作品集" tabindex="0">
             <div class="hh-carousel__track" id="worksTrack">
 
+              <!-- 作品 03 · 汐云文本校准 -->
+              <article class="hh-work is-current" aria-label="作品 03 · 汐云文本校准">
+                <div class="hh-work__copy">
+                  <h3>汐云文本校准</h3>
+                  <p class="hh-work__en">XIYUN TEXT CALIBRATE</p>
+                  <p class="hh-work__desc">把原件和修改件放在同一张桌上。左栏只读留痕，右栏随手改字，删掉的、加上的、改过的，一眼看清。</p>
+
+                  <dl class="hh-specs">
+                    <div><dt>版本</dt><dd>v1.0.0</dd></div>
+                    <div><dt>平台</dt><dd>Windows 10 / 11 · x64</dd></div>
+                    <div><dt>体积</dt><dd>约 37 MB</dd></div>
+                  </dl>
+
+                  <div class="hh-work__actions">
+                    <a class="hh-btn hh-btn--ink" href="textcal.html">进入产品页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    <a class="hh-btn hh-btn--line" href="downloads/XiyunTextCalibration-1.0.0-Windows-x64.zip" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> 下载便携版</a>
+                  </div>
+                </div>
+
+                <a class="hh-work__visual hh-work__visual--tc" href="textcal.html" aria-label="进入汐云文本校准产品页">
+                  <span class="hh-work__glow" aria-hidden="true"></span>
+                  <img class="hh-work__shot hh-work__shot--solo" src="assets/screens/textcal-main.png" width="1340" height="874" alt="汐云文本校准主界面：左栏原件、右栏修改件，差异以红绿琥珀三色标注" loading="lazy" decoding="async">
+                  <span class="hh-work__pill"><i></i>v1.0.0 · 最新</span>
+                  <span class="hh-work__go">进入产品页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+                </a>
+              </article>
+
               <!-- 作品 02 · 翻页时钟 -->
-              <article class="hh-work hh-work--fc is-current" aria-label="作品 02 · 翻页时钟">
+              <article class="hh-work hh-work--fc" aria-label="作品 02 · 翻页时钟">
                 <div class="hh-work__copy">
                   <h3>翻页时钟</h3>
                   <p class="hh-work__en">FLIPCLOCK SCREENSAVER</p>
@@ -178,7 +215,7 @@
                   <span class="hh-work__glow" aria-hidden="true"></span>
                   <img class="hh-work__shot hh-work__shot--back" src="assets/screens/fc-gallery-06.png" width="640" height="400" alt="" loading="lazy" decoding="async">
                   <img class="hh-work__shot hh-work__shot--front" src="assets/screens/fc-gallery-01.png" width="640" height="400" alt="翻页时钟墨黑经典界面" loading="lazy" decoding="async">
-                  <span class="hh-work__pill"><i></i>v2.0.0 · 最新</span>
+                  <span class="hh-work__pill"><i></i>v2.0.0 · 屏保</span>
                   <span class="hh-work__go">进入产品页 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
                 </a>
               </article>
@@ -225,10 +262,11 @@
               </button>
             </div>
             <div class="hh-carousel__dots" id="worksDots" role="tablist" aria-label="选择作品">
-              <button type="button" role="tab" class="is-active" aria-selected="true" aria-label="翻页时钟"></button>
+              <button type="button" role="tab" class="is-active" aria-selected="true" aria-label="汐云文本校准"></button>
+              <button type="button" role="tab" aria-selected="false" aria-label="翻页时钟"></button>
               <button type="button" role="tab" aria-selected="false" aria-label="汐云桌面"></button>
             </div>
-            <span class="hh-carousel__count" aria-hidden="true"><b id="worksNow">01</b> / 02</span>
+            <span class="hh-carousel__count" aria-hidden="true"><b id="worksNow">01</b> / 03</span>
           </div>
         </div>
       </div>
@@ -251,7 +289,7 @@
       <div class="container">
         <header class="hh-head hh-head--dark hh-about__head" data-reveal>
           <h2>做安静、耐用、<br>留在你电脑里的软件。</h2>
-          <p class="hh-about__lead">汐上云端是一个独立软件工作室，2026 年从桌面工具开始。我们相信软件不必抢注意力：需要时在，不需要时退后。汐云桌面守在屏幕右缘，翻页时钟守在屏幕歇下来的时刻。</p>
+          <p class="hh-about__lead">汐上云端是一个独立软件工作室，2026 年从桌面工具开始。我们相信软件不必抢注意力：需要时在，不需要时退后。汐云桌面守在屏幕右缘，翻页时钟守在屏幕歇下来的时刻，文本校准守在每一份改稿的两栏之间。</p>
         </header>
       </div>
 
@@ -272,9 +310,9 @@
             <nav class="hh-footer__cols" aria-label="页脚导航">
               <div>
                 <span class="hh-footer__head">作品</span>
+                <a href="textcal.html">汐云文本校准</a>
                 <a href="flipclock.html">翻页时钟</a>
                 <a href="fudao.html">汐云桌面</a>
-                <a href="flipclock.html#gallery">外观一览</a>
               </div>
               <div>
                 <span class="hh-footer__head">工作室</span>

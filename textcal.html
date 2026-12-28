@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汐云文本校准 · 汐上云端 — 一字之差，一眼看见。</title>
+  <meta name="description" content="汐云文本校准是给 Windows 做的文档对比工具：左栏原件只读留痕，右栏修改件可直接编辑，删改增三级颜色标注，支持 Word / PDF / 文本等格式，可导出 Word 或 HTML 报告，完全离线运行。">
+  <meta name="theme-color" content="#070a14">
+  <link rel="icon" type="image/png" href="assets/textcal-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="汐云文本校准 — 一字之差，一眼看见。">
+  <meta property="og:description" content="左栏原件只读留痕，右栏修改件随手可改，删掉的、加上的、改过的字各有颜色。完全离线运行。">
+  <meta property="og:image" content="assets/og-textcal.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="textcal.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="paging.css">
+</head>
+<body class="is-product is-textcal">
+
+  <!-- SVG icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M5 13l6 6 6-6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.5"/><path d="M5 16V6a2 2 0 012-2h9"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></symbol>
+      <symbol id="i-mark" viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10a2.2 2.2 0 00-3.1-3.1l-10 10z"/><path d="M14.5 7.5l3 3"/><path d="M4 20h6"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+      <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 012-2h3M20 9V6a2 2 0 00-2-2h-3M4 15v3a2 2 0 002 2h3M20 15v3a2 2 0 01-2 2h-3"/><path d="M7 12h10"/></symbol>
+      <symbol id="i-report" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V8a4 4 0 018 0v2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="汐上云端 首页">
+        <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+        <span class="brand__text">
+          <strong>汐上云端</strong>
+          <small>XISHANG CLOUD</small>
+        </span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="index.html">首页</a></li>
+          <li class="has-dd is-current">
+            <button class="nav-link is-active" id="navProductsBtn" type="button" aria-expanded="false" aria-controls="navProductsPanel" aria-haspopup="true">
+              产品信息
+              <svg class="icon nav-link__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="nav-dd" id="navProductsPanel">
+              <a class="nav-dd__product" href="textcal.html" aria-current="page">
+                <img class="nav-dd__icon" src="assets/textcal-icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">汐云文本校准 <span class="nav-dd__tag">最新</span></span>
+                  <span class="nav-dd__meta">v1.0.0 · Windows 文档对比工具</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <a class="nav-dd__product nav-dd__product--alt" href="flipclock.html">
+                <img class="nav-dd__icon" src="assets/flipclock-icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">翻页时钟</span>
+                  <span class="nav-dd__meta">v2.0.0 · Windows 翻页时钟屏保</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <a class="nav-dd__product nav-dd__product--alt" href="fudao.html">
+                <img class="nav-dd__icon" src="assets/icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">汐云桌面</span>
+                  <span class="nav-dd__meta">v0.19.61 · Windows 侧拉工作台</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <div class="nav-dd__rule"></div>
+              <div class="nav-dd__quick">
+                <a href="textcal.html#product">功能一览</a>
+                <a href="textcal.html#gallery">界面一览</a>
+                <a href="textcal.html#download">下载</a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link" href="recommend.html">软件推荐</a></li>
+          <li><a class="nav-link" href="index.html#about">关于我们</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="version-pill">v1.0.0 · 作品 03</span>
+        <a class="btn btn--nav magnetic" href="#download">下载</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Mobile menu ============ -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="移动端导航">
+      <a href="index.html"><span>01</span>首页</a>
+      <a href="textcal.html" class="is-current"><span>02</span>汐云文本校准<em>最新</em></a>
+      <a href="flipclock.html"><span>03</span>翻页时钟</a>
+      <a href="fudao.html"><span>04</span>汐云桌面</a>
+      <a href="recommend.html"><span>05</span>软件推荐</a>
+      <a href="index.html#about"><span>06</span>关于我们</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <span class="version-pill">汐云文本校准 v1.0.0</span>
+      <a class="btn btn--primary" href="#download">获取汐云文本校准 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--glass" href="fudao.html">了解汐云桌面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+
+  <main id="main" class="deck" tabindex="-1">
+    <div class="deck__track" id="deckTrack">
+
+      <!-- ============ 01 · Hero ============ -->
+      <section class="page page--hero hero tc-hero" id="top" data-page="首屏">
+        <div class="hero__bg" aria-hidden="true">
+          <div class="hero__grid"></div>
+          <div class="aurora aurora--1" data-aurora="1"></div>
+          <div class="aurora aurora--2" data-aurora="2"></div>
+          <div class="aurora aurora--3" data-aurora="3"></div>
+          <div class="noise"></div>
+        </div>
+
+        <div class="hero__inner container">
+          <div class="hero__copy">
+            <div class="eyebrow fade-up" style="--d:60ms">
+              <span class="eyebrow__dot"></span>
+              汐上云端 · 作品 03
+              <span class="eyebrow__tag">Windows</span>
+            </div>
+
+            <h1 class="hero__title" aria-label="一字之差，一眼看见。">
+              <span class="title-line"><span>一字之差，</span></span>
+              <span class="title-line"><span class="grad">一眼看见。</span></span>
+            </h1>
+
+            <p class="hero__lead fade-up" style="--d:440ms">
+              把原件和修改件放在同一张桌上。<br class="br-d">
+              左栏原文只读留痕，右栏修改即时应答——<br class="br-d">
+              删掉的、加上的、改过的字，颜色替你指出来。
+            </p>
+
+            <div class="hero__actions fade-up" style="--d:560ms">
+              <a class="btn btn--primary btn--hero magnetic" href="downloads/XiyunTextCalibration-1.0.0-Windows-x64.zip" download>
+                <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                <span class="btn__label">
+                  <strong>下载 Windows 版</strong>
+                  <small>v1.0.0 · 约 37 MB · 解压即用</small>
+                </span>
+              </a>
+              <a class="btn btn--ghost btn--hero" href="#product">
+                看看它能做什么
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+
+            <ul class="hero__facts fade-up" style="--d:680ms">
+              <li>完全离线</li>
+              <li>无需登录</li>
+              <li>Windows 10 / 11 · x64</li>
+            </ul>
+          </div>
+
+          <div class="hero__stage tc-hero__stage" aria-label="汐云文本校准界面预览">
+            <div class="stage__glow" data-depth="0.25"></div>
+            <div class="tc-window">
+              <div class="tc-window__bar"><i></i><i></i><i></i><span>汐云文本校准 — 示例合同 · 原件 / 示例合同 · 修改件</span></div>
+              <img src="assets/screens/textcal-main.png" width="1340" height="874" alt="汐云文本校准主界面：左栏只读原件，右栏可编辑修改件，差异以红、绿、琥珀三色标注" fetchpriority="high">
+            </div>
+            <div class="tc-chip tc-chip--legend" aria-hidden="true">
+              <span><i class="tc-dot tc-dot--del"></i>删除</span>
+              <span><i class="tc-dot tc-dot--add"></i>新增</span>
+              <span><i class="tc-dot tc-dot--mod"></i>改动</span>
+            </div>
+            <div class="tc-chip tc-chip--stat" aria-hidden="true">
+              <strong>差异 10 处</strong><small>删除 3 · 新增 4 · 修改 3</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span class="hero__scroll-line"></span>
+          滚动翻页
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">
+            <div class="ticker__group">
+              <span>双栏并排对照</span><i>✦</i><span>三级差异标注</span><i>✦</i><span>修改件直接编辑</span><i>✦</i><span>同步滚动</span><i>✦</i><span>只看差异</span><i>✦</i><span>差异逐处跳转</span><i>✦</i><span>导出 Word / HTML 报告</span><i>✦</i><span>完全离线</span><i>✦</i>
+            </div>
+            <div class="ticker__group">
+              <span>双栏并排对照</span><i>✦</i><span>三级差异标注</span><i>✦</i><span>修改件直接编辑</span><i>✦</i><span>同步滚动</span><i>✦</i><span>只看差异</span><i>✦</i><span>差异逐处跳转</span><i>✦</i><span>导出 Word / HTML 报告</span><i>✦</i><span>完全离线</span><i>✦</i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · Why ============ -->
+      <section class="page page--why tc-why" id="why" data-page="为什么是文本校准">
+        <div class="container page__inner">
+          <div class="tc-why__grid">
+            <div class="why__copy">
+              <span class="section-tag reveal">为什么是汐云文本校准</span>
+              <h2 class="why__title reveal">改动落在哪里，<br>比改了多少更重要。</h2>
+              <ul class="why__rules">
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></span>
+                  <div>
+                    <strong>左栏只读，原文不被动</strong>
+                    <span>原件只做标注，不会被改写；整句删除在原文位置以删除线留痕。</span>
+                  </div>
+                </li>
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>
+                  <div>
+                    <strong>三种颜色，分清三种改动</strong>
+                    <span>整句删除、整句新增、句内改动各有颜色，相同文字与标点不打扰你。</span>
+                  </div>
+                </li>
+                <li class="reveal">
+                  <span class="why__rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-type"/></svg></span>
+                  <div>
+                    <strong>右栏不只是看，也能改</strong>
+                    <span>字体、字号、加粗斜体、字色、对齐、缩进、行距、标题级别，改完自动重新对比。</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="tc-why__stage reveal" aria-hidden="true">
+              <div class="tc-mock">
+                <div class="tc-mock__panes">
+                  <div class="tc-mock__pane">
+                    <div class="tc-mock__head"><strong>原件</strong><span>只读 · 仅标注</span></div>
+                    <p>租金为人民币 <span class="tc-mk tc-mk--mod">5000</span> 元，乙方应在每月 <span class="tc-mk tc-mk--mod">5</span> 日前支付。</p>
+                    <p><span class="tc-mk tc-mk--del">租赁期间，未经甲方书面同意，乙方不得转租。</span></p>
+                  </div>
+                  <div class="tc-mock__pane tc-mock__pane--right">
+                    <div class="tc-mock__head"><strong>修改件</strong><span>可编辑</span></div>
+                    <p>租金为人民币 <span class="tc-mk tc-mk--mod">5500</span> 元，乙方应在每月 <span class="tc-mk tc-mk--mod">10</span> 日前支付。</p>
+                    <p><span class="tc-mk tc-mk--add">租赁期间，甲方有权每年调整一次租金，调整幅度不超过 5%。</span></p>
+                  </div>
+                </div>
+                <div class="tc-mock__legend">
+                  <span><i class="tc-dot tc-dot--del"></i>整句删除</span>
+                  <span><i class="tc-dot tc-dot--add"></i>整句新增</span>
+                  <span><i class="tc-dot tc-dot--mod"></i>句内改动</span>
+                  <em>差异 10 处 · 共 10 处</em>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats tc-stats">
+            <div class="stat"><strong data-count="3">3</strong><span>级差异标注</span></div>
+            <div class="stat"><strong data-count="2">2</strong><span>栏并排对照</span></div>
+            <div class="stat"><strong data-count="14">14</strong><span>种格式可打开</span></div>
+            <div class="stat"><strong data-count="2">2</strong><span>种报告格式</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · Product ============ -->
+      <section class="page page--product tc-product" id="product" data-page="功能一览">
+        <div class="container page__inner">
+          <div class="page-head reveal">
+            <div class="product-head">
+              <div class="product-head__main">
+                <img class="app-icon" src="assets/textcal-icon.png" width="78" height="78" alt="汐云文本校准图标">
+                <div>
+                  <h2 class="product-head__title">汐云文本校准 <span class="ver">1.0.0</span></h2>
+                  <p>两份稿子并排，每一处改动都有颜色。</p>
+                </div>
+              </div>
+              <div class="product-head__tags">
+                <span>Windows 10 / 11</span><span>x64</span><span>绿色免安装</span><span>本地离线</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tc-features">
+            <article class="tc-feature reveal">
+              <span class="tc-feature__ico"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></span>
+              <h3>双栏并排</h3>
+              <p>原件在左、修改件在右，同一段落在同一高度；滚轮一动，两边一起走。</p>
+            </article>
+            <article class="tc-feature reveal">
+              <span class="tc-feature__ico tc-feature__ico--mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></span>
+              <h3>三级差异标注</h3>
+              <p>整句删除、整句新增、句内改动各有颜色与样式；三种颜色可自行调整。</p>
+            </article>
+            <article class="tc-feature reveal">
+              <span class="tc-feature__ico"><svg class="icon" aria-hidden="true"><use href="#i-type"/></svg></span>
+              <h3>修改件直接编辑</h3>
+              <p>字号、粗斜下划线、字色、对齐、缩进、行距、标题级别随手可调，改完自动重比。</p>
+            </article>
+            <article class="tc-feature reveal">
+              <span class="tc-feature__ico"><svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg></span>
+              <h3>同步滚动 · 只看差异</h3>
+              <p>同步滚动可开关；勾上「只看差异」，相同段落收起来，只留需要过目的部分。</p>
+            </article>
+            <article class="tc-feature reveal">
+              <span class="tc-feature__ico"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+              <h3>逐处跳转 · 重新对比</h3>
+              <p>「上一处 / 下一处」在差异间跳转，当前处高亮；长文超过 2 万字自动转后台对比。</p>
+            </article>
+            <article class="tc-feature reveal">
+              <span class="tc-feature__ico tc-feature__ico--mark"><svg class="icon" aria-hidden="true"><use href="#i-report"/></svg></span>
+              <h3>保存与报告</h3>
+              <p>修改件另存为 docx / txt / md，差异导出 Word 或 HTML 报告；覆盖前自动留 .bak。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 · Gallery ============ -->
+      <section class="page page--gallery page--dark tc-gallery" id="gallery" data-page="界面一览">
+        <div class="container page__inner">
+          <header class="tc-sec-head tc-sec-head--light reveal">
+            <div>
+              <span class="section-tag section-tag--light">界面一览</span>
+              <h2>一眼看懂的改稿现场。</h2>
+            </div>
+            <p>两张真实界面：上面这张看差异标注，下面这张看格式工具栏与编辑状态。</p>
+          </header>
+          <div class="tc-gallery__grid">
+            <figure class="tc-gcard reveal">
+              <img src="assets/screens/textcal-main.png" width="1340" height="874" alt="主界面：左栏原件、右栏修改件，差异用红色删除线、绿色新增底色与琥珀色句内改动着色" loading="lazy" decoding="async">
+              <figcaption>
+                <strong>差异标注</strong>
+                <span>整句删除在左栏原文留删除线，整句新增与句内改动在右栏着色；标注以覆盖层呈现，不改写修改件正文。</span>
+              </figcaption>
+            </figure>
+            <figure class="tc-gcard reveal">
+              <img src="assets/screens/textcal-format.png" width="1340" height="874" alt="编辑与格式状态：右栏修改件已调整标题对齐与行距，顶部格式栏显示字号、加粗、对齐、缩进与行距选项" loading="lazy" decoding="async">
+              <figcaption>
+                <strong>编辑与格式</strong>
+                <span>修改件可编辑，字体、字号、加粗、斜体、下划线、字色、对齐、缩进、行距与标题级别一应俱全。</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 · Details ============ -->
+      <section class="page page--detail tc-detail" id="details" data-page="细节与格式">
+        <div class="container page__inner">
+          <header class="tc-sec-head reveal">
+            <div>
+              <span class="section-tag">细节与格式</span>
+              <h2>稿子还是你的稿子，<br>只是看得更清楚。</h2>
+            </div>
+            <p>从打开到保存，尽量不改你的文件习惯。</p>
+          </header>
+
+          <div class="tc-detail-grid">
+            <article class="tc-dcard reveal">
+              <span class="tc-dcard__kicker">OPEN</span>
+              <h3>能打开什么</h3>
+              <p>Word 与模板：docx / docm / dotx / dotm；PDF 提取文字层；文本：txt / md / markdown / csv。doc / dot / wps / odt 等旧格式通过本机 Microsoft Word 转换，rtf 无 Word 时走内置读取。</p>
+              <div class="tc-tags">
+                <span>DOCX</span><span>PDF</span><span>TXT</span><span>MD</span><span>CSV</span><span>DOC</span><span>RTF</span><span>WPS</span><span>ODT</span>
+              </div>
+            </article>
+            <article class="tc-dcard reveal">
+              <span class="tc-dcard__kicker">SAVE</span>
+              <h3>保存与报告</h3>
+              <p>修改件可另存为 Word 文档、纯文本或 Markdown；对比报告导出为 Word（.docx）或 HTML，方便发给同事留档。覆盖已有文件前先留一份 .bak 备份。</p>
+              <div class="tc-tags">
+                <span>修改件 .docx / .txt / .md</span><span>报告 .docx / .html</span><span>覆盖前 .bak</span>
+              </div>
+            </article>
+            <article class="tc-dcard reveal">
+              <span class="tc-dcard__kicker">LOCAL</span>
+              <h3>离线与隐私</h3>
+              <p>程序不联网、无需登录，文档的读取与对比都在本机完成；设置与错误日志存在 <code>%APPDATA%\XiyunTextCalibration</code>。原件只读，不会在对比过程中被改写。</p>
+              <div class="tc-tags">
+                <span>完全离线</span><span>无需账号</span><span>原件只读</span><span>本地配置</span>
+              </div>
+            </article>
+          </div>
+
+          <ul class="tc-chips reveal">
+            <li>拖入文件打开</li>
+            <li>最近文件</li>
+            <li>撤销 / 重做</li>
+            <li>查找与上一处 / 下一处</li>
+            <li>忽略千分位与全半角数字差异</li>
+            <li>自定义三种标注颜色</li>
+            <li>差异数量统计</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 06 · Steps ============ -->
+      <section class="page page--log log tc-steps-sec" id="log" data-page="三步用起来">
+        <div class="container log__grid page__inner">
+          <div class="log__side">
+            <span class="section-tag reveal">三步用起来</span>
+            <h2 class="reveal">打开，对照，<br>然后收好。</h2>
+            <p class="reveal">不用学新的编辑习惯。它只做一件事：把两份稿子的差别，摆到你眼前。</p>
+          </div>
+
+          <div class="log__main">
+            <ol class="tc-steps">
+              <li class="tc-step reveal">
+                <span class="tc-step__no">01</span>
+                <div>
+                  <h3>把稿子放进来</h3>
+                  <p>打开原件与修改件，或把文件直接拖进窗口；支持 14 种格式，最近打开的文件会留在「最近」里。</p>
+                </div>
+              </li>
+              <li class="tc-step reveal">
+                <span class="tc-step__no">02</span>
+                <div>
+                  <h3>对着改，自动重比</h3>
+                  <p>左栏只读看标注，右栏顺手改文字和格式；每改一步自动重新对比，同步滚动与只看差异随时切换。</p>
+                </div>
+              </li>
+              <li class="tc-step reveal">
+                <span class="tc-step__no">03</span>
+                <div>
+                  <h3>保存，带着报告走</h3>
+                  <p>修改件另存为 docx / txt / md，覆盖前自动备份；需要留痕时导出一份 Word 或 HTML 对比报告。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 · Download + footer ============ -->
+      <section class="page page--download download tc-download" id="download" data-page="下载">
+        <div class="download__bg" aria-hidden="true">
+          <div class="aurora aurora--d1"></div>
+          <div class="aurora aurora--d2"></div>
+          <div class="noise"></div>
+        </div>
+        <div class="container page__inner">
+          <div class="download__card reveal">
+            <img class="download__icon" src="assets/textcal-icon.png" width="88" height="88" alt="">
+            <h2>把两份稿子，<br>放在一张桌上。</h2>
+
+            <div class="download__actions">
+              <a class="btn btn--primary btn--hero btn--download magnetic" href="downloads/XiyunTextCalibration-1.0.0-Windows-x64.zip" download>
+                <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                <span class="btn__label">
+                  <strong>下载 Windows 版</strong>
+                  <small>v1.0.0 · 约 37 MB · 解压即用</small>
+                </span>
+              </a>
+              <button class="btn btn--glass btn--hero" id="copyHash" type="button" data-hash="382184503C847644FFAF5A88051AECE54F5751707E2938F4A74CAAE4E032BB96">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>复制 SHA-256</span>
+              </button>
+            </div>
+
+            <div class="download__meta">
+              <span>Windows 10 / 11</span><span>x64</span><span>绿色免安装</span><span>压缩包约 37 MB</span>
+            </div>
+
+            <div class="hash" title="XiyunTextCalibration-1.0.0-Windows-x64.zip SHA-256">
+              <span>SHA-256</span>
+              <code>382184503C847644…E032BB96</code>
+            </div>
+
+            <p class="download__note">压缩包内含「汐云文本校准.exe」与 _internal 运行库，请先完整解压再运行。程序未做数字签名，首次运行若被 SmartScreen 提示，请选择「更多信息 → 仍要运行」。</p>
+          </div>
+
+          <a class="coming reveal" href="index.html#products">
+            <div class="coming__label"><span>作品 01 · 02</span><span class="coming__dots">· · ·</span></div>
+            <div class="coming__text">
+              <strong>汐云桌面 · 翻页时钟 · 都在官网</strong>
+              <span>屏幕右缘的侧拉工作台，和屏幕歇下来时的翻页时钟。</span>
+            </div>
+            <span class="coming__go">去看看 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+        </div>
+
+        <footer class="footer">
+          <div class="container footer__inner">
+            <div class="footer__brand">
+              <a class="brand" href="index.html" aria-label="汐上云端 首页">
+                <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+                <span class="brand__text"><strong>汐上云端</strong><small>XISHANG CLOUD</small></span>
+              </a>
+              <p>做安静、耐用的电脑软件。</p>
+            </div>
+            <div class="footer__cols">
+              <div>
+                <span class="footer__head">作品</span>
+                <a href="textcal.html">汐云文本校准</a>
+                <a href="fudao.html">汐云桌面</a>
+                <a href="flipclock.html">翻页时钟</a>
+              </div>
+              <div>
+                <span class="footer__head">了解</span>
+                <a href="#product">功能一览</a>
+                <a href="#gallery">界面一览</a>
+                <a href="#log">三步用起来</a>
+              </div>
+              <div>
+                <span class="footer__head">下载</span>
+                <a href="downloads/XiyunTextCalibration-1.0.0-Windows-x64.zip" download>Windows 版</a>
+                <a href="#details">支持的格式</a>
+                <a href="recommend.html">软件推荐</a>
+              </div>
+            </div>
+          </div>
+          <div class="container footer__bottom">
+            <span>© 2026 汐上云端 XISHANG CLOUD</span>
+            <span>Made quietly, for Windows.</span>
+          </div>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Page dots (filled by app.js, visible only in deck mode) -->
+  <nav class="deck-nav" id="deckNav" aria-label="页面导航" aria-hidden="true"></nav>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="nav.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

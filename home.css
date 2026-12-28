@@ -296,6 +296,32 @@ body.is-home { background: #f8faff; }
 .hh-work__visual--fc:hover .hh-work__shot--back { transform: rotate(4.5deg) translate(6px, -4px); }
 .hh-work__visual--fc .hh-work__pill { background: rgba(255, 255, 255, .92); }
 
+/* 作品 03 · 汐云文本校准（横向界面截图） */
+.hh-work__visual--tc {
+  background: linear-gradient(150deg, #0b1230 0%, #14295e 46%, #091024 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px -34px rgba(10, 16, 46, .5);
+}
+.hh-work__visual--tc:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 54px 96px -34px rgba(10, 16, 46, .6);
+}
+.hh-work__visual--tc .hh-work__glow {
+  background:
+    radial-gradient(56% 64% at 80% 14%, rgba(72, 124, 255, .5), transparent 70%),
+    radial-gradient(46% 56% at 10% 96%, rgba(255, 178, 92, .22), transparent 72%);
+}
+.hh-work__visual--tc .hh-work__shot {
+  left: 50%; top: 50%; right: auto; bottom: auto;
+  width: 88%; height: auto;
+  aspect-ratio: 1340 / 874;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 34px 70px -18px rgba(0, 0, 0, .68);
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+.hh-work__visual--tc:hover .hh-work__shot { transform: translate(-50%, -53%) rotate(-1deg); }
+.hh-work__visual--tc .hh-work__pill { background: rgba(255, 255, 255, .92); }
+
 /* ---------- Carousel controls ---------- */
 .hh-carousel__bar {
   display: flex; align-items: center; justify-content: space-between;
