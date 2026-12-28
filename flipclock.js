@@ -108,6 +108,26 @@
     if (secInput) secInput.addEventListener('change', function () { refreshFrame(false); });
     if (fmtInput) fmtInput.addEventListener('change', function () { refreshFrame(false); });
 
-    refreshFrame(true);
+    // 以 iframe 现有的初始地址为准同步状态，避免页面一加载就把它再刷一遍
+    var initialSrc = frame.getAttribute('src') || '';
+    if (initialSrc) {
+      var qp = new URLSearchParams(initialSrc.split('?')[1] || '');
+      ['theme', 'font', 'effect', 'wallpaper'].forEach(function (k) {
+        if (qp.get(k)) state[k] = qp.get(k);
+      });
+      if (secInput && qp.has('seconds')) secInput.checked = qp.get('seconds') === '1';
+      if (fmtInput && qp.has('format')) fmtInput.checked = qp.get('format') !== '12';
+      $$('.fc-seg').forEach(function (seg) {
+        var param = seg.dataset.param;
+        if (!Object.prototype.hasOwnProperty.call(state, param)) return;
+        $$('button[data-value]', seg).forEach(function (b) {
+          var on = b.dataset.value === state[param];
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      });
+    } else {
+      refreshFrame(true);
+    }
   }
 })();

@@ -510,3 +510,35 @@
   .fc-float, .fc-monitor__frame, .fc-monitor__shot { animation: none !important; }
   .fc-monitor__frame { transform: none; }
 }
+
+/* ==========================================================================
+   统一与适配（对照汐云文本校准页的处理）
+   ========================================================================== */
+
+/* 手机端小节标题：取消双栏网格，原来标题被挤到约半宽，出现「色。」「统。」这类孤字行 */
+@media (max-width: 900px) {
+  .is-flipclock .page-head__row { grid-template-columns: minmax(0, 1fr); }
+
+  /* 外观切换的四枚标签在手机上一行排开，不再藏在横向滚动里 */
+  .is-flipclock .showcase__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 10px;
+    overflow: visible;
+  }
+  .is-flipclock .show-tab { flex: none; min-width: 0; padding: 10px 2px 12px; }
+}
+
+/* 矮屏桌面：使用步骤不再被渐隐截断，直接铺开并收紧排版 */
+@media (min-width: 901px) and (max-height: 860px) {
+  .is-flipclock #logScroll {
+    max-height: none !important;
+    overflow-y: visible !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    padding: 0 !important;
+  }
+  .is-flipclock #logScroll .timeline { gap: 10px !important; padding-bottom: 0 !important; }
+  .is-flipclock #logScroll .timeline__item h3 { font-size: 17px !important; margin-top: 6px !important; }
+  .is-flipclock #logScroll .timeline__item p { margin-top: 4px !important; font-size: 13px !important; line-height: 1.52 !important; }
+}
