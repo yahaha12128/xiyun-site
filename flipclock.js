@@ -1,5 +1,5 @@
 /* ==========================================================================
-   汐上云端 · 翻页时钟产品页交互（flipclock.html）
+   汐上云端 · 汐上屏保产品页交互（flipclock.html）
    - 首屏外观切换（墨黑 / 纸白 / 巨幕 / 玻璃）
    - 细节页的显示开关演示
    - 「试一试」：用 URL 参数驱动真实 FlipClock 预览
@@ -15,6 +15,7 @@
   var stageShot = $('#fcHeroShot');
   var stageName = $('#fcHeroName');
   var stageBtns = $$('.fc-monitor__toggle button');
+  var heroEl = $('.fc-hero');
   var swapTimer = 0;
 
   stageBtns.forEach(function (btn) {
@@ -31,9 +32,10 @@
         b.setAttribute('aria-pressed', String(on));
       });
       if (stageName && btn.dataset.name) stageName.textContent = btn.dataset.name;
+      if (heroEl && btn.dataset.scene) heroEl.setAttribute('data-scene', btn.dataset.scene);
       if (!stageShot) return;
       var src = btn.dataset.shot || '';
-      var alt = '翻页时钟：' + (btn.dataset.name || '');
+      var alt = '汐上屏保：' + (btn.dataset.name || '');
       clearTimeout(swapTimer);
       if (reduce) {
         stageShot.src = src;

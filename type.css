@@ -78,7 +78,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .hh-footer__bottom { font-size: 10.5px !important; letter-spacing: .01em !important; }
 .hh-btn { font-size: 14px !important; letter-spacing: 0 !important; }
 
-/* ---------- 产品页 / 翻页时钟页：标题 ---------- */
+/* ---------- 产品页 / 汐上屏保页：标题 ---------- */
 .hero__title, .page--hero .hero__title {
   font-size: clamp(46px, 5vw, 74px) !important;
   line-height: 1.14 !important;
