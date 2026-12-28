@@ -20,6 +20,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="type.css">
   <link rel="stylesheet" href="paging.css">
+  <link rel="stylesheet" href="recommend.css">
 </head>
 <body class="is-home">
 
@@ -85,7 +86,7 @@
               </div>
             </div>
           </li>
-          <li><a class="nav-link" data-nav="recommend" href="#recommend">软件推荐</a></li>
+          <li><a class="nav-link" data-nav="recommend" href="recommend.html">软件推荐</a></li>
           <li><a class="nav-link" data-nav="about" href="#about">关于我们</a></li>
         </ul>
       </nav>
@@ -105,7 +106,7 @@
       <a href="#home"><span>01</span>首页</a>
       <a href="flipclock.html"><span>02</span>翻页时钟<em>最新</em></a>
       <a href="fudao.html"><span>03</span>汐云桌面</a>
-      <a href="#recommend"><span>04</span>软件推荐</a>
+      <a href="recommend.html"><span>04</span>软件推荐</a>
       <a href="#about"><span>05</span>关于我们</a>
     </nav>
     <div class="mobile-menu__foot">
@@ -236,48 +237,12 @@
     <!-- ============ 02 · 软件推荐 ============ -->
     <section class="page hh-section hh-recommend" id="recommend">
       <div class="container">
-        <header class="hh-head hh-head--rec" data-reveal>
-          <h2>好用的软件</h2>
+        <header class="hh-head hh-head--rec rec-home-head" data-reveal>
+          <h2>真正留在电脑里的软件。</h2>
+          <a class="rec-home-more" href="recommend.html">查看全部 13 类 · 65 款 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </header>
-
-        <div class="hh-rec-grid">
-          <a class="hh-rec" href="https://www.voidtools.com/" target="_blank" rel="noopener noreferrer" data-reveal>
-            <span class="hh-rec__top"><span class="hh-rec__no">01</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
-            <h3>Everything</h3>
-            <p>输入几个字母，文件立刻出现。</p>
-            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-          </a>
-          <a class="hh-rec" href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener noreferrer" data-reveal style="--d:60ms">
-            <span class="hh-rec__top"><span class="hh-rec__no">02</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
-            <h3>PowerToys</h3>
-            <p>窗口分区、批量重命名，一整套顺手的小工具。</p>
-            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-          </a>
-          <a class="hh-rec" href="https://www.7-zip.org/" target="_blank" rel="noopener noreferrer" data-reveal style="--d:120ms">
-            <span class="hh-rec__top"><span class="hh-rec__no">03</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
-            <h3>7-Zip</h3>
-            <p>安静、免费，几乎什么格式都能拆。</p>
-            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-          </a>
-          <a class="hh-rec" href="https://getsharex.com/" target="_blank" rel="noopener noreferrer" data-reveal>
-            <span class="hh-rec__top"><span class="hh-rec__no">04</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
-            <h3>ShareX</h3>
-            <p>截图、录屏、上传，串成一条流水线。</p>
-            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-          </a>
-          <a class="hh-rec" href="https://obsproject.com/" target="_blank" rel="noopener noreferrer" data-reveal style="--d:60ms">
-            <span class="hh-rec__top"><span class="hh-rec__no">05</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
-            <h3>OBS Studio</h3>
-            <p>多场景切换稳定，录屏也靠它。</p>
-            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-          </a>
-          <a class="hh-rec" href="https://obsidian.md/" target="_blank" rel="noopener noreferrer" data-reveal style="--d:120ms">
-            <span class="hh-rec__top"><span class="hh-rec__no">06</span><span class="hh-rec__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span></span>
-            <h3>Obsidian</h3>
-            <p>笔记是留在本机的纯文本，随时带走。</p>
-            <span class="hh-rec__hint">点击直达对应官网 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
-          </a>
-        </div>
+        <div class="rec-marquee" id="recMarquee" role="region" aria-label="推荐软件，点击卡片直达官网"></div>
+        <p class="rec-marquee__hint">鼠标移上来暂停 · 点击胶囊卡直达官网</p>
       </div>
     </section>
 
@@ -315,7 +280,7 @@
               <div>
                 <span class="hh-footer__head">工作室</span>
                 <a href="#products">作品集</a>
-                <a href="#recommend">软件推荐</a>
+                <a href="recommend.html">软件推荐</a>
                 <a href="#about">关于我们</a>
               </div>
             </nav>
@@ -335,6 +300,8 @@
   <script src="nav.js" defer></script>
   <script src="home.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="recommend-data.js" defer></script>
+  <script src="recommend.js" defer></script>
   <script src="vendor/workbuddy-cloud-sdk.js" defer></script>
   <script src="cloud.js" defer></script>
 </body>

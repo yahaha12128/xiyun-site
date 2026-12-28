@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>推荐软件 · 汐上云端</title>
+  <meta name="description" content="汐上云端推荐的 13 类 65 款 Windows 软件：每类只留 5 款，点击胶囊卡直达官网。">
+  <meta name="theme-color" content="#f5f7fb">
+  <link rel="icon" type="image/png" href="./assets/brand.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="type.css">
+  <link rel="stylesheet" href="recommend.css">
+</head>
+<body class="rec-page">
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 1 9-4 14-11 14H5z"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header site-header--light" id="siteHeader">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="汐上云端 首页">
+        <img class="brand__mark" src="assets/brand.png" width="34" height="34" alt="">
+        <span class="brand__text">
+          <strong>汐上云端</strong>
+          <small>XISHANG CLOUD</small>
+        </span>
+      </a>
+
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a class="nav-link" data-nav="home" href="index.html">首页</a></li>
+          <li class="has-dd">
+            <button class="nav-link" id="navProductsBtn" type="button" aria-expanded="false" aria-controls="navProductsPanel" aria-haspopup="true" data-nav="products">
+              产品信息
+              <svg class="icon nav-link__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="nav-dd" id="navProductsPanel">
+              <a class="nav-dd__product" href="flipclock.html">
+                <img class="nav-dd__icon" src="assets/flipclock-icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">翻页时钟 <span class="nav-dd__tag">最新</span></span>
+                  <span class="nav-dd__meta">v2.0.0 · Windows 翻页时钟屏保</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <a class="nav-dd__product nav-dd__product--alt" href="fudao.html">
+                <img class="nav-dd__icon" src="assets/icon.png" width="46" height="46" alt="">
+                <span class="nav-dd__text">
+                  <span class="nav-dd__name">汐云桌面</span>
+                  <span class="nav-dd__meta">v0.19.61 · Windows 侧拉工作台</span>
+                </span>
+                <svg class="icon nav-dd__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+              <div class="nav-dd__rule"></div>
+              <div class="nav-dd__quick">
+                <a href="index.html#products">产品概览</a>
+                <a href="flipclock.html">翻页时钟</a>
+                <a href="fudao.html">汐云桌面</a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link is-active" href="recommend.html" aria-current="page">软件推荐</a></li>
+          <li><a class="nav-link" data-nav="about" href="index.html#about">关于我们</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--nav" href="flipclock.html#download">下载</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Mobile menu ============ -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="移动端导航">
+      <a href="index.html"><span>01</span>首页</a>
+      <a href="flipclock.html"><span>02</span>翻页时钟<em>最新</em></a>
+      <a href="fudao.html"><span>03</span>汐云桌面</a>
+      <a href="recommend.html"><span>04</span>软件推荐</a>
+      <a href="index.html#about"><span>05</span>关于我们</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <span class="version-pill">翻页时钟 v2.0.0 · 最新</span>
+      <a class="btn btn--primary" href="flipclock.html">进入翻页时钟 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--glass" href="fudao.html">了解汐云桌面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+
+  
+  <main id="main" class="rec-main">
+    <div class="rec-shell" id="recPage">
+      <aside class="rec-cats" aria-label="推荐分类">
+        <div class="rec-cats__head"><b>13</b> 个分类 · 每类 5 款</div>
+        <nav class="rec-cat-list" id="recCats" aria-label="分类导航"></nav>
+      </aside>
+      <section class="rec-stage" aria-label="推荐软件">
+        <div class="rec-panels" id="recPanels"></div>
+        <div class="rec-foot">
+          <div class="rec-dots" id="recDots" aria-label="分类页码"></div>
+          <div class="rec-counter"><b id="recNow">01</b> / <span id="recTotal">13</span></div>
+          <div class="rec-arrows">
+            <button class="rec-arrow" id="recPrev" type="button" aria-label="上一类">←</button>
+            <button class="rec-arrow" id="recNext" type="button" aria-label="下一类">→</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="rec-footer">
+      <div class="container">
+        <span>© 2026 汐上云端 XISHANG CLOUD · 每类只留 5 款，宁缺毋滥。</span>
+        <span class="rec-footer__links">
+          <a href="index.html">首页</a>
+          <a href="fudao.html">汐云桌面</a>
+          <a href="flipclock.html">翻页时钟</a>
+          <a href="recommend.html">推荐软件</a>
+        </span>
+      </div>
+    </footer>
+  </main>
+  <script src="nav.js" defer></script>
+  <script src="recommend-data.js" defer></script>
+  <script src="recommend.js" defer></script>
+</body>
+</html>
