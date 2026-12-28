@@ -17,25 +17,38 @@
     return a;
   }
 
-  /* ---------- 首页：65 款胶囊从右向左无缝滚动 ---------- */
+  /* ---------- 首页：65 款胶囊，五行独立从右向左滚动 ---------- */
   var marquee = document.getElementById('recMarquee');
   if (marquee) {
-    var track = document.createElement('div');
-    track.className = 'rec-marquee__track';
     var all = [];
     data.forEach(function (cat) { all = all.concat(cat.items); });
-    for (var g = 0; g < 2; g += 1) {
-      var group = document.createElement('div');
-      group.className = 'rec-marquee__group';
-      if (g === 1) group.setAttribute('aria-hidden', 'true');
-      all.forEach(function (item) {
-        var a = capsule(item);
-        if (g === 1) a.tabIndex = -1;
-        group.appendChild(a);
-      });
-      track.appendChild(group);
+    var rowCount = 5;
+    var perRow = Math.ceil(all.length / rowCount);
+    var durations = [86, 69, 79, 94, 74];
+    var delays = ['0s', '-18s', '-35s', '-9s', '-27s'];
+    for (var r = 0; r < rowCount; r += 1) {
+      var items = all.slice(r * perRow, (r + 1) * perRow);
+      if (!items.length) continue;
+      var row = document.createElement('div');
+      row.className = 'rec-marquee__row';
+      var track = document.createElement('div');
+      track.className = 'rec-marquee__track';
+      track.style.setProperty('--rec-duration', durations[r] + 's');
+      track.style.setProperty('--rec-delay', delays[r]);
+      for (var g = 0; g < 2; g += 1) {
+        var group = document.createElement('div');
+        group.className = 'rec-marquee__group';
+        if (g === 1) group.setAttribute('aria-hidden', 'true');
+        items.forEach(function (item) {
+          var a = capsule(item);
+          if (g === 1) a.tabIndex = -1;
+          group.appendChild(a);
+        });
+        track.appendChild(group);
+      }
+      row.appendChild(track);
+      marquee.appendChild(row);
     }
-    marquee.appendChild(track);
     return;
   }
 
@@ -44,17 +57,11 @@
   if (!page) return;
   var nav = document.getElementById('recCats');
   var panelsBox = document.getElementById('recPanels');
-  var dotsBox = document.getElementById('recDots');
-  var prevBtn = document.getElementById('recPrev');
-  var nextBtn = document.getElementById('recNext');
-  var nowEl = document.getElementById('recNow');
-  var totalEl = document.getElementById('recTotal');
   var root = document.documentElement;
   var desktop = false;
   var index = 0;
   var wheelLock = 0;
   var navBtns = [];
-  var dotBtns = [];
   var panelEls = [];
 
   data.forEach(function (cat, i) {
@@ -63,8 +70,7 @@
     b.className = 'rec-cat-card';
     b.dataset.index = String(i);
     b.innerHTML = '<span class="rec-cat-no">' + String(i + 1).padStart(2, '0') + '</span>' +
-      '<span class="rec-cat-name">' + cat.name + '</span>' +
-      '<span class="rec-cat-count">' + cat.items.length + '</span>';
+      '<span class="rec-cat-name">' + cat.name + '</span>';
     b.addEventListener('click', function () {
       if (desktop) setActive(i);
       else {
@@ -82,30 +88,17 @@
     panel.dataset.index = String(i);
     var head = document.createElement('div');
     head.className = 'rec-panel__head';
-    head.innerHTML = '<h1>' + cat.name + '</h1><span class="rec-panel__count">' + cat.items.length + ' 款</span>';
-    var desc = document.createElement('p');
-    desc.className = 'rec-panel__desc';
-    desc.textContent = cat.desc;
+    head.innerHTML = '<h1>' + cat.name + '</h1>';
     var list = document.createElement('div');
     list.className = 'rec-capsules';
     cat.items.forEach(function (item) { list.appendChild(capsule(item)); });
     panel.appendChild(head);
-    panel.appendChild(desc);
     panel.appendChild(list);
     panelsBox.appendChild(panel);
     panelEls.push(panel);
 
-    var dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'rec-dot';
-    dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 类：' + cat.name);
-    dot.addEventListener('click', function () { setActive(i); });
-    dotsBox.appendChild(dot);
-    dotBtns.push(dot);
   });
 
-  if (totalEl) totalEl.textContent = String(data.length).padStart(2, '0');
-  if (nowEl) nowEl.textContent = '01';
 
   function setActive(i) {
     index = Math.max(0, Math.min(data.length - 1, i));
@@ -114,10 +107,6 @@
       b.classList.toggle('is-active', k === index);
       b.setAttribute('aria-current', k === index ? 'true' : 'false');
     });
-    dotBtns.forEach(function (d, k) { d.classList.toggle('is-active', k === index); });
-    if (nowEl) nowEl.textContent = String(index + 1).padStart(2, '0');
-    if (prevBtn) prevBtn.disabled = index === 0;
-    if (nextBtn) nextBtn.disabled = index === data.length - 1;
     if (desktop) history.replaceState(null, '', '#' + data[index].id);
   }
 
@@ -125,9 +114,6 @@
     if (index + dir < 0 || index + dir >= data.length) return;
     setActive(index + dir);
   }
-
-  if (prevBtn) prevBtn.addEventListener('click', function () { turn(-1); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { turn(1); });
 
   window.addEventListener('wheel', function (e) {
     if (!desktop || e.ctrlKey || e.metaKey) return;
